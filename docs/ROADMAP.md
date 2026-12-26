@@ -1,0 +1,108 @@
+# Roadmap
+
+The one place for what is done and what is next. Update it in the same commit as
+the work it describes.
+
+Last updated: 2026-12-26. **Next up: stage 4, power and battery alerts.**
+
+## Picking this up
+
+1. Read `AGENTS.md` (rules and layout), then `docs/ARCHITECTURE.md` (design and
+   test results). `PROMPT.md` is the original spec.
+2. Set up JDK 17 and the Android SDK with platform 36 and build tools 36.0.0, and
+   set `ANDROID_HOME`. The build never downloads SDK packages itself.
+3. Check that everything passes before changing anything:
+
+       ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+
+   Expected: tests pass, 0 lint errors, 3 known warnings (target SDK, compile SDK,
+   backup rules).
+4. Take the first unchecked item in the lowest open stage.
+
+**Without a phone** you can write code, unit test it, lint and build. Do not tick
+an item marked (phone) until it has run on a real phone. Leave it unchecked and add
+"built, needs phone test".
+
+**Ask the owner first** about new dependencies, commits, pushes, and anything
+under "Open decisions".
+
+## Open decisions
+
+- [ ] **Setup screens: plain Views or Jetpack Compose?** The spec says Compose.
+  Views are the current recommendation: no new libraries, a smaller app, and
+  `MorphButton`, `LevelSlider` and the themes already exist. Needed before stage 5.
+- [ ] **Keep `PROMPT.md` when the repo goes public?**
+
+## Stage 1: service and lock
+
+- [x] Accessibility service and shared `DeviceActions`
+- [x] Lock from the app and the panel
+- [ ] Lock from the quick settings tile: built, needs phone test (phone)
+- [ ] Lock from the launcher shortcut: built, needs phone test (phone)
+
+## Stage 2: handle, panel and volume
+
+- [x] Draggable handle with saved position, size and opacity
+- [x] Panel with volume, lock, power menu, flashlight and screenshot
+- [x] All five streams, in sync with changes made elsewhere
+- [x] Landscape
+- [ ] Do Not Disturb prompt: built, needs phone test (phone)
+- [ ] "Hide on lock screen": built, needs phone test (phone)
+- [ ] Slider follows a real call, ringtone and alarm (phone)
+- [ ] TalkBack, largest font size, gesture navigation, open keyboard (phone)
+
+## Stage 3: wake
+
+- [x] Wave to wake, including after 12 minutes locked
+- [ ] Sensitivity setting for slower waves. The limit is 1.5 seconds now, and real
+  waves of 1.6 and 2.3 seconds were missed
+- [ ] Optional pick up or shake, off by default, hidden without the right sensor
+- [ ] "Test wake" screen. The log on the main screen stands in for it now
+
+## Stage 4: power and battery alerts
+
+- [x] Power menu from the panel
+- [ ] `BatteryAlertPolicy` with unit tests: alert at 20, 10 and 5 percent, once each
+  per discharge cycle. Charging starts a new cycle. If the level jumps past several
+  thresholds at once, alert only for the lowest
+- [ ] Remember which alerts were shown, so a restarted process does not repeat them
+- [ ] Notifications for 20 and 10 percent. A loud alert for 5 percent, with a setting
+  to turn it off
+- [ ] Battery listening owned by the accessibility service, with no polling
+- [ ] Debug-only trigger for alerts, like `DebugWakeReceiver`
+- [ ] "My power button is broken" setting. When on, warn before the power menu:
+  "Your power button may not turn this phone back on. Choose Restart, not Power
+  off."
+- [ ] Alerts seen and heard on a phone, including the loud one (phone)
+
+## Stage 5: setup and help
+
+- [ ] Ask which buttons are broken: power, volume up, volume down. Turn on only
+  what is needed
+- [ ] Explain in plain words why accessibility access is needed and that the app
+  does not read the screen, then open the right settings page
+- [ ] Steps for "Allow restricted settings" on sideloaded installs
+- [ ] Status screen with a Fix button each for accessibility, notifications, battery
+  optimization and the wake service
+- [ ] Rescue guide: the app cannot turn on a phone that is off. Cover keeping it
+  charged, scheduled power-on, and models that start when plugged in. Mark these as
+  model-dependent
+- [ ] Tip: many phones already have double-tap to wake, so try that first
+- [ ] Replace the temporary main screen
+
+## Stage 6: final testing and release
+
+- [ ] 9 of 10 waves work after 10 minutes locked (phone)
+- [ ] No accidental wakes in 30 minutes in a pocket (phone)
+- [ ] Handle returns after a restart without opening the app, and before the first
+  unlock (phone, ask the owner before restarting)
+- [ ] Overnight battery use measured with wake on and off (phone)
+- [ ] GitHub Actions running tests and lint
+- [ ] Issue template asking for phone model and Android version
+- [ ] Signed release APK. The owner keeps the key, and it never enters the repo
+- [ ] `v0.1.0` tag and release, social preview image, repo made public
+
+## Later, not in version 1
+
+Restart through Shizuku, headset-button wake, scheduled lock and wake, per-app
+volume, Back/Home/Recents buttons, Play Store release.

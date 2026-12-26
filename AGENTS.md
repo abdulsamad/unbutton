@@ -3,6 +3,7 @@
 Native Android app that replaces broken power and volume buttons with an
 on-screen handle and sensor gestures. Package: `dev.abdulsamad.unbutton`.
 
+- `docs/ROADMAP.md` says what is done and what is next. Start there.
 - `PROMPT.md` is the full spec and wins on features and acceptance criteria.
 - `docs/ARCHITECTURE.md` holds the design, device facts, risks and open checks.
 - This is the only agent instruction file. Do not add `CLAUDE.md`.
@@ -38,7 +39,7 @@ Everything lives in `app/src/main/java/dev/abdulsamad/unbutton/`:
 | `wake/` | Sensor foreground service, wave detection, wake activity |
 | `power/` | Low-battery alert rules |
 | `settings/` | Settings in device-protected storage |
-| `MainActivity.kt` | Setup, status and help screens (Compose later) |
+| `MainActivity.kt` | Setup, status and help screens (see the roadmap) |
 
 To test waking without a hand (debug builds only):
 
@@ -68,8 +69,9 @@ To test waking without a hand (debug builds only):
 - Ask before adding a dependency, committing or pushing. The project is
   `GPL-3.0-only`, so anything shipped in the app must be compatible with it.
 - Never commit keystores, tokens or `local.properties`.
-- Build in the order given in `PROMPT.md`. The wake prototype comes first, and
-  its results are reported before other features start.
+- Follow the order in `docs/ROADMAP.md` and update it with each change.
+- Commits have no co-author or tool attribution lines, and use an author email the
+  owner has approved for public history.
 - Run unit tests, lint and a debug build after each stage.
 - Verify uncertain platform behavior against current Android docs, then on the
   device. Record results in `docs/ARCHITECTURE.md`.

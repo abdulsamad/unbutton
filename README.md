@@ -30,7 +30,7 @@ buttons on the screen, and lets you wave at the phone to wake it.
 - **Power menu, flashlight and screenshot.** One tap each.
 
 Planned: low-battery alerts, guided setup, a status screen, and a rescue guide
-for phones with a dead power button.
+for phones with a dead power button. See the [roadmap](docs/ROADMAP.md).
 
 ## Permissions
 
