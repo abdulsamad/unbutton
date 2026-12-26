@@ -39,6 +39,8 @@
         <item name="android:layout_marginTop">6dp</item>
         <item name="android:gravity">center_horizontal</item>
         <item name="android:maxLines">2</item>
+        <!-- Large fonts: "Screen-shot" instead of "Screensh-ot". -->
+        <item name="android:hyphenationFrequency">full</item>
         <item name="android:importantForAccessibility">no</item>
         <item name="android:textAppearance">@style/Text.Label</item>
     </style>

@@ -34,8 +34,8 @@ under "Open decisions".
 
 - [x] Accessibility service and shared `DeviceActions`
 - [x] Lock from the app and the panel
-- [ ] Lock from the quick settings tile: built, needs phone test (phone)
-- [ ] Lock from the launcher shortcut: built, needs phone test (phone)
+- [x] Lock from the quick settings tile
+- [x] Lock from the launcher shortcut
 
 ## Stage 2: handle, panel and volume
 
@@ -44,9 +44,11 @@ under "Open decisions".
 - [x] All five streams, in sync with changes made elsewhere
 - [x] Landscape
 - [ ] Do Not Disturb prompt: built, needs phone test (phone)
-- [ ] "Hide on lock screen": built, needs phone test (phone)
+- [ ] "Hide on lock screen": built, needs a phone with a lock screen. The test phone has
+  none set (phone)
 - [ ] Slider follows a real call, ringtone and alarm (phone)
-- [ ] TalkBack, largest font size, gesture navigation, open keyboard (phone)
+- [x] Largest font size
+- [ ] TalkBack, gesture navigation, open keyboard (phone)
 
 ## Stage 3: wake
 

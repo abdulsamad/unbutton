@@ -217,6 +217,14 @@ and off by itself, and Fix opens the accessibility and app info pages.
 Not tested: the wake service "Not running" state, notifications turned off, large
 fonts, TalkBack and the shrunk release build.
 
+## Quick phone checks (2026-12-26, Android 13 test phone, debug build)
+
+Passed: the tile and the launcher shortcut lock the phone. The main screen, test wake
+screen and panel fit at font scale 1.3, and the test wake screen in landscape.
+
+The test phone has no lock screen set. So waking and locking are not yet tested with a
+swipe, PIN or pattern lock screen, and neither is "Hide on lock screen".
+
 ## Not verified yet
 
 - Background activity start and foreground service start exemptions for an
