@@ -18,6 +18,8 @@ keystore.properties
 .DS_Store
 
 # Agent tooling
+.agents/
+skills-lock.json
 .claude/
 .serena/
 graphify-out/
