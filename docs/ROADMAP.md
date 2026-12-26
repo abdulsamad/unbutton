@@ -28,9 +28,6 @@ under "Open decisions".
 
 ## Open decisions
 
-- [ ] **Setup screens: plain Views or Jetpack Compose?** The spec says Compose.
-  Views are the current recommendation: no new libraries, a smaller app, and
-  `MorphButton`, `LevelSlider` and the themes already exist. Needed before stage 5.
 - [ ] **Keep `PROMPT.md` when the repo goes public?**
 
 ## Stage 1: service and lock
@@ -77,6 +74,15 @@ under "Open decisions".
 
 ## Stage 5: setup and help
 
+Built with Jetpack Compose and Material 3 (owner's decision, 2026-12-26). The handle
+and panel stay plain Views, so Compose loads only when the app is opened.
+
+- [ ] Add Compose: the Compose compiler plugin, Compose BOM, `material3` and
+  `activity-compose`. Show the owner the exact versions first. Anything beyond these,
+  such as a navigation library, needs separate approval
+- [ ] Compose theme that reads its colors from `res/values/colors.xml`
+- [ ] Shrink the release build with R8 and record the APK size and memory use before
+  and after Compose
 - [ ] Ask which buttons are broken: power, volume up, volume down. Turn on only
   what is needed
 - [ ] Explain in plain words why accessibility access is needed and that the app
@@ -84,6 +90,8 @@ under "Open decisions".
 - [ ] Steps for "Allow restricted settings" on sideloaded installs
 - [ ] Status screen with a Fix button each for accessibility, notifications, battery
   optimization and the wake service
+- [ ] Show when Android refuses to start the wake service. `WakeSensorService.sync`
+  only logs it now
 - [ ] Rescue guide: the app cannot turn on a phone that is off. Cover keeping it
   charged, scheduled power-on, and models that start when plugged in. Mark these as
   model-dependent
@@ -97,10 +105,24 @@ under "Open decisions".
 - [ ] Handle returns after a restart without opening the app, and before the first
   unlock (phone, ask the owner before restarting)
 - [ ] Overnight battery use measured with wake on and off (phone)
+- [ ] Works on Android 9 and on the newest version, at least in an emulator. Check the
+  handle position on Android 9 and 10, which use a simpler way to avoid system bars.
+  Ask the owner before downloading emulator images
+- [ ] Update compile and target SDK to the newest stable version and retest. Ask the
+  owner before downloading the SDK
+- [ ] Add `dataExtractionRules`, since `allowBackup` is deprecated from Android 12
+- [ ] Keep `WakeLog` out of release builds. It is a testing tool
 - [ ] GitHub Actions running tests and lint
 - [ ] Issue template asking for phone model and Android version
 - [ ] Signed release APK. The owner keeps the key, and it never enters the repo
 - [ ] `v0.1.0` tag and release, social preview image, repo made public
+
+## To evaluate after the pocket and overnight tests
+
+- [ ] Could the accessibility service listen for the wave itself? That would remove
+  `WakeSensorService`, its notification and two permissions. The spec asks for a
+  separate service, and some phones may stop listening more easily without it, so
+  compare against the measured results and ask the owner before changing it
 
 ## Later, not in version 1
 

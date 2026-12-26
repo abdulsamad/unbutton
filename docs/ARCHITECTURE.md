@@ -165,7 +165,8 @@ other than 13.
 - Android 15+ limits on starting foreground services at boot, for `specialUse`.
 - Whether apps can use the pick gesture sensor.
 - Whether ring and notification volumes are linked on this phone.
-- App library dependencies (Compose). The owner approves these first.
+- Exact Compose versions, and its effect on app size and memory. Compose is chosen
+  for the app screens. The owner approves the versions first.
 
 ## Sources
 

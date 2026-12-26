@@ -39,7 +39,7 @@ Everything lives in `app/src/main/java/dev/abdulsamad/unbutton/`:
 | `wake/` | Sensor foreground service, wave detection, wake activity |
 | `power/` | Low-battery alert rules |
 | `settings/` | Settings in device-protected storage |
-| `MainActivity.kt` | Setup, status and help screens (see the roadmap) |
+| `MainActivity.kt` | Setup, status and help screens (moves to Compose in stage 5) |
 
 To test waking without a hand (debug builds only):
 
