@@ -14,4 +14,5 @@ from its section below.
 - Wave to wake.
 - Low-battery alerts at 20, 10 and 5 percent.
 - Guided setup that asks which buttons are broken and explains each permission.
+- Status screen that shows what is off, with a Fix button for each problem.
 - A reminder to choose Restart when the power button is broken.

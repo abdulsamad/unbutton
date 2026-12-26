@@ -98,15 +98,16 @@ and panel stay plain Views, so Compose loads only when the app is opened.
   phone, the settings button is not tested yet (phone)
 - [ ] Steps for "Allow restricted settings" on sideloaded installs. Shown on the
   phone, the app info button and a real restricted install are not tested yet (phone)
-- [ ] Status screen with a Fix button each for accessibility, notifications, battery
+- [x] Status screen with a Fix button each for accessibility, notifications, battery
   optimization and the wake service
-- [ ] Show when Android refuses to start the wake service. `WakeSensorService.sync`
-  only logs it now
+- [ ] Show when Android refuses to start the wake service. Built as "Not running" on
+  the status screen. Not seen on a phone yet, since the service cannot be stopped from
+  outside (phone)
 - [ ] Rescue guide: the app cannot turn on a phone that is off. Cover keeping it
   charged, scheduled power-on, and models that start when plugged in. Mark these as
   model-dependent
 - [ ] Tip: many phones already have double-tap to wake, so try that first
-- [ ] Replace the temporary main screen
+- [x] Replace the temporary main screen with status and settings in Compose. The test section with the wake log goes in stage 6
 
 ## Stage 6: final testing and release
 

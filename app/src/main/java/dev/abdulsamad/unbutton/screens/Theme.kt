@@ -1,5 +1,9 @@
 package dev.abdulsamad.unbutton.screens
 
+import android.graphics.Color
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.core.Easing
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -25,12 +29,19 @@ fun UnbuttonTheme(content: @Composable () -> Unit) {
             surface = surface,
             onSurface = onSurface,
             surfaceContainerHigh = container,
+            surfaceContainerHighest = container,
             onSurfaceVariant = colorResource(R.color.on_surface_variant),
             outline = colorResource(R.color.on_surface_variant),
             outlineVariant = colorResource(R.color.outline_variant),
         ),
         content = content,
     )
+}
+
+/** Light status and navigation icons, since the app is always dark. */
+fun ComponentActivity.drawBehindSystemBars() {
+    val bars = SystemBarStyle.dark(Color.TRANSPARENT)
+    enableEdgeToEdge(bars, bars)
 }
 
 /** The shared easing from [Motion], for Compose animations. */

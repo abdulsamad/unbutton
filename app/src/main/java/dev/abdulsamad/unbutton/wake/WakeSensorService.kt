@@ -52,6 +52,7 @@ class WakeSensorService : Service(), SensorEventListener {
             screenReceiver,
             IntentFilter(Intent.ACTION_SCREEN_OFF).apply { addAction(Intent.ACTION_SCREEN_ON) },
         )
+        running = true
         WakeLog.add(this, "Wake service started")
         if (!getSystemService(PowerManager::class.java).isInteractive) startListening()
     }
@@ -59,6 +60,7 @@ class WakeSensorService : Service(), SensorEventListener {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int = START_STICKY
 
     override fun onDestroy() {
+        running = false
         sensors.unregisterListener(this)
         unregisterReceiver(screenReceiver)
         WakeLog.add(this, "Wake service stopped")
@@ -111,6 +113,10 @@ class WakeSensorService : Service(), SensorEventListener {
     companion object {
         private const val CHANNEL = "wake"
         private const val NOTIFICATION_ID = 1
+
+        /** False while enabled means Android refused to start it or stopped it. Main thread only. */
+        var running = false
+            private set
 
         fun isSupported(context: Context): Boolean =
             wakeUpProximity(context.getSystemService(SensorManager::class.java)) != null

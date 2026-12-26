@@ -72,6 +72,13 @@ They contain only preferences, never secrets.
 the end, so leaving early changes nothing. A broken power button turns on wave to wake
 and the power warning. Setup never turns wave to wake off.
 
+### Status
+
+`SystemAccess` checks permissions and services twice a second while an app screen is
+visible, because Android does not report these changes. Setup and the main screen share
+it. If wave to wake is enabled but its service is not running, status shows a problem,
+and Fix starts it again from the foreground, where Android allows it.
+
 ### Material 3 without the library
 
 The panel follows Material 3 color roles, slider, icon button and shape rules, but
@@ -182,6 +189,14 @@ Passed: Continue waits for a choice, access on and off both show correctly and u
 themselves, Back keeps the choice, nothing is saved before Finish, and setup opens once.
 
 Not tested: refusing notifications, the buttons that open Android settings, large
+fonts, TalkBack and the shrunk release build.
+
+## Status screen results (2026-12-26, Android 13 test phone, debug build)
+
+Passed: every setting saves, the wake service follows its switch, accessibility shows on
+and off by itself, and Fix opens the accessibility and app info pages.
+
+Not tested: the wake service "Not running" state, notifications turned off, large
 fonts, TalkBack and the shrunk release build.
 
 ## Not verified yet

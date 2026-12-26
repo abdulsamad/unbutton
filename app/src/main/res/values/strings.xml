@@ -4,7 +4,6 @@
     <string name="action_lock">Lock</string>
     <string name="accessibility_description">Shows the on-screen controls, locks the screen, opens the power menu and takes screenshots. Unbutton does not read your screen.</string>
     <string name="status_on">Accessibility access is on.</string>
-    <string name="status_off">Turn on Unbutton in accessibility settings to lock the screen.</string>
     <string name="open_accessibility">Open accessibility settings</string>
     <string name="wave_to_wake">Wave to wake</string>
     <string name="wave_unsupported">This phone has no suitable proximity sensor.</string>
@@ -44,6 +43,22 @@
     <string name="battery_text">Charge your phone soon.</string>
     <string name="battery_text_critical">Charge your phone now.</string>
     <string name="battery_text_broken_button">Charge now. If the phone turns off, your power button may not turn it back on.</string>
+
+    <!-- Status and settings -->
+    <string name="status_title">Status</string>
+    <string name="status_ok">On</string>
+    <string name="status_not_used">Off</string>
+    <string name="status_fix">Fix</string>
+    <string name="status_fix_label">Fix %1$s</string>
+    <string name="status_accessibility">Accessibility access</string>
+    <string name="status_accessibility_off">Off. The controls, lock and battery alerts need it.</string>
+    <string name="status_notifications">Notifications</string>
+    <string name="status_notifications_off">Off. You will not see battery alerts.</string>
+    <string name="status_battery">Unrestricted battery use</string>
+    <string name="status_battery_off">Off. Android may stop wave to wake. Find Unbutton\'s battery setting and choose Unrestricted.</string>
+    <string name="status_wake_off">Not running. Android blocked or stopped it.</string>
+    <string name="settings_title">Settings</string>
+    <string name="test_title">Test</string>
 
     <!-- Setup -->
     <string name="setup_progress">Step %1$d of %2$d</string>
