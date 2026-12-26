@@ -44,4 +44,31 @@
     <string name="battery_text">Charge your phone soon.</string>
     <string name="battery_text_critical">Charge your phone now.</string>
     <string name="battery_text_broken_button">Charge now. If the phone turns off, your power button may not turn it back on.</string>
+
+    <!-- Setup -->
+    <string name="setup_progress">Step %1$d of %2$d</string>
+    <string name="setup_continue">Continue</string>
+    <string name="setup_not_now">Not now</string>
+    <string name="setup_finish">Finish</string>
+    <string name="setup_buttons_title">Which buttons are broken?</string>
+    <string name="setup_buttons_text">Unbutton turns on only what you need. You can change it later.</string>
+    <string name="setup_power">Power button</string>
+    <string name="setup_access_title">Allow accessibility access</string>
+    <string name="setup_access_text">Android only lets an app show controls over other apps, lock the screen and open the power menu if you turn on accessibility access for it.</string>
+    <string name="setup_access_privacy">Unbutton does not read your screen, and it has no internet access.</string>
+    <string name="setup_access_steps">On the next screen, find Unbutton in the list of apps, turn it on, then come back here.</string>
+    <string name="setup_restricted_title">Android says \"Restricted setting\"?</string>
+    <string name="setup_restricted_steps">This can happen when an app was not installed from a store.\n\n1. Try to turn on Unbutton once, then close the message.\n2. Open app info with the button below.\n3. Tap the three dots at the top and choose Allow restricted settings.\n4. Come back and turn on Unbutton again.</string>
+    <string name="setup_open_app_info">Open app info</string>
+    <string name="setup_notifications_title">Allow notifications</string>
+    <string name="setup_notifications_text">Unbutton warns you at 20, 10 and 5 percent battery. This matters most with a broken power button, because an empty phone may not turn back on.</string>
+    <string name="setup_allow_notifications">Allow notifications</string>
+    <string name="setup_notifications_on">Notifications are on.</string>
+    <string name="setup_done_title">You are ready</string>
+    <string name="setup_done_text">Tap the small handle at the edge of the screen to open your controls. Drag it to move it.</string>
+    <string name="setup_almost_title">Almost ready</string>
+    <string name="setup_almost_text">The controls appear once you turn on Unbutton in accessibility settings.</string>
+    <string name="setup_done_wave">When the screen is off, wave your hand over the top of the phone to wake it.</string>
+    <string name="setup_done_double_tap">Many phones can also wake with a double tap. Look for it in your phone settings.</string>
+    <string name="setup_done_power">Keep your phone charged. Unbutton cannot turn on a phone that is off.</string>
 </resources>

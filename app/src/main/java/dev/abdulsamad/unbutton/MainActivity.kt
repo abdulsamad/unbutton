@@ -1,9 +1,7 @@
 package dev.abdulsamad.unbutton
 
-import android.Manifest
 import android.app.Activity
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.View
@@ -11,16 +9,23 @@ import android.widget.Button
 import android.widget.Switch
 import android.widget.TextView
 import dev.abdulsamad.unbutton.action.DeviceActions
+import dev.abdulsamad.unbutton.screens.SetupActivity
 import dev.abdulsamad.unbutton.service.UnbuttonAccessibilityService
 import dev.abdulsamad.unbutton.settings.SettingsStore
 import dev.abdulsamad.unbutton.ui.LevelSlider
 import dev.abdulsamad.unbutton.wake.WakeLog
 import dev.abdulsamad.unbutton.wake.WakeSensorService
 
-/** Settings and test screen. Setup, status and help replace it later. */
+/** Settings and test screen. Opens setup first. Status and help replace it later. */
 class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val settings = SettingsStore(this)
+        if (!settings.setupDone) {
+            startActivity(Intent(this, SetupActivity::class.java))
+            finish()
+            return
+        }
         setContentView(R.layout.activity_main)
 
         findViewById<Button>(R.id.open_accessibility).setOnClickListener {
@@ -32,12 +37,6 @@ class MainActivity : Activity() {
             refresh()
         }
 
-        // Battery alerts and the wake notice both need this.
-        if (savedInstanceState == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
-        }
-
-        val settings = SettingsStore(this)
         bindSwitch(R.id.handle, settings.handleEnabled) { settings.handleEnabled = it }
         bindSwitch(R.id.hide_on_lock, settings.hideOnLockScreen) { settings.hideOnLockScreen = it }
         bindSlider(R.id.handle_size, settings.handleSize) { settings.handleSize = it }

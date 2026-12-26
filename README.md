@@ -71,7 +71,7 @@ ads or accounts.
 
 ## Build
 
-You need JDK 17 and the Android SDK (platform 36, build tools 36.0.0) with
+You need JDK 17 and the Android SDK (platform 37.2, build tools 36.0.0) with
 `ANDROID_HOME` set. Android Studio is optional.
 
 ```sh

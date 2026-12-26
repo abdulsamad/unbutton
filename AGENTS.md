@@ -13,7 +13,9 @@ on-screen handle and sensor gestures. Package: `dev.abdulsamad.unbutton`.
 Working: lock (app, tile, shortcut), wave to wake, and the handle and panel with
 volume, power menu, flashlight and screenshot. Low-battery alerts and the
 power button warning.
-`MainActivity` is a temporary settings and test screen with a wake log. The app has no library dependencies beyond the Kotlin standard library.
+`MainActivity` is a temporary settings and test screen with a wake log. Setup is
+built in Compose and opens on first launch. Library dependencies are Compose Material 3
+and `activity-compose` only.
 JUnit 4 is used for tests only.
 
 ## Build
@@ -40,7 +42,8 @@ Everything lives in `app/src/main/java/dev/abdulsamad/unbutton/`:
 | `wake/` | Sensor foreground service, wave detection, wake activity |
 | `power/` | Low-battery alert rules |
 | `settings/` | Settings in device-protected storage |
-| `MainActivity.kt` | Setup, status and help screens (moves to Compose in stage 5) |
+| `screens/` | Compose app screens and theme: setup so far |
+| `MainActivity.kt` | Temporary settings screen. Opens setup first |
 
 To test waking without a hand (debug builds only):
 

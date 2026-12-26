@@ -33,6 +33,10 @@
         </activity>
 
         <activity
+            android:name=".screens.SetupActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".action.LockShortcutActivity"
             android:excludeFromRecents="true"
             android:exported="false"

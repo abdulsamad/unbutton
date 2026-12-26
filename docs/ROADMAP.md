@@ -9,14 +9,14 @@ Last updated: 2026-12-26. **Next up: stage 5, setup and help.**
 
 1. Read `AGENTS.md` (rules and layout), then `docs/ARCHITECTURE.md` (design and
    test results). `PROMPT.md` is the original spec.
-2. Set up JDK 17 and the Android SDK with platform 36 and build tools 36.0.0, and
+2. Set up JDK 17 and the Android SDK with platform 37.2 and build tools 36.0.0, and
    set `ANDROID_HOME`. The build never downloads SDK packages itself.
 3. Check that everything passes before changing anything:
 
        ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 
-   Expected: tests pass, 0 lint errors, 3 known warnings (target SDK, compile SDK,
-   backup rules).
+   Expected: tests pass, 0 lint errors. The known warnings
+   are target SDK, backup rules, `InlinedApi` and `UseKtx` style hints.
 4. Take the first unchecked item in the lowest open stage.
 
 **Without a phone** you can write code, unit test it, lint and build. Do not tick
@@ -84,17 +84,19 @@ under "Open decisions".
 Built with Jetpack Compose and Material 3 (owner's decision, 2026-12-26). The handle
 and panel stay plain Views, so Compose loads only when the app is opened.
 
-- [ ] Add Compose: the Compose compiler plugin, Compose BOM, `material3` and
-  `activity-compose`. Show the owner the exact versions first. Anything beyond these,
-  such as a navigation library, needs separate approval
-- [ ] Compose theme that reads its colors from `res/values/colors.xml`
+- [x] Add Compose: compiler plugin 2.2.10, BOM 2026.12.00, `material3` and
+  `activity-compose` 1.13.1. Anything beyond these, such as a navigation library,
+  needs separate approval
+- [x] Compose theme that reads its colors from `res/values/colors.xml`
 - [ ] Shrink the release build with R8 and record the APK size and memory use before
   and after Compose
-- [ ] Ask which buttons are broken: power, volume up, volume down. Turn on only
+- [x] Ask which buttons are broken: power, volume up, volume down. Turn on only
   what is needed
 - [ ] Explain in plain words why accessibility access is needed and that the app
-  does not read the screen, then open the right settings page
-- [ ] Steps for "Allow restricted settings" on sideloaded installs
+  does not read the screen, then open the right settings page. Shown on the
+  phone, the settings button is not tested yet (phone)
+- [ ] Steps for "Allow restricted settings" on sideloaded installs. Shown on the
+  phone, the app info button and a real restricted install are not tested yet (phone)
 - [ ] Status screen with a Fix button each for accessibility, notifications, battery
   optimization and the wake service
 - [ ] Show when Android refuses to start the wake service. `WakeSensorService.sync`
@@ -115,8 +117,8 @@ and panel stay plain Views, so Compose loads only when the app is opened.
 - [ ] Works on Android 9 and on the newest version, at least in an emulator. Check the
   handle position on Android 9 and 10, which use a simpler way to avoid system bars.
   Ask the owner before downloading emulator images
-- [ ] Update compile and target SDK to the newest stable version and retest. Ask the
-  owner before downloading the SDK
+- [x] Compile against SDK 37.2, which Compose needs
+- [ ] Raise the target SDK from 36 to 37 and retest
 - [ ] Add `dataExtractionRules`, since `allowBackup` is deprecated from Android 12
 - [ ] Keep `WakeLog` out of release builds. It is a testing tool
 - [ ] GitHub Actions running tests and lint

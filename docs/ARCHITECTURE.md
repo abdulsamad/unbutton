@@ -66,6 +66,12 @@ its justification reviewed.
 All settings use device-protected storage so controls work before first unlock.
 They contain only preferences, never secrets.
 
+### Setup screens
+
+`screens/SetupActivity` is Compose and opens on first launch. Choices are saved only at
+the end, so leaving early changes nothing. A broken power button turns on wave to wake
+and the power warning. Setup never turns wave to wake off.
+
 ### Material 3 without the library
 
 The panel follows Material 3 color roles, slider, icon button and shape rules, but
@@ -170,6 +176,14 @@ shows in the panel, stays open long enough to read, and opens the power menu.
 Not tested: a real discharge, the loud setting turned off, and alerts with the
 screen off.
 
+## Setup results (2026-12-26, Android 13 test phone, debug build)
+
+Passed: Continue waits for a choice, access on and off both show correctly and update by
+themselves, Back keeps the choice, nothing is saved before Finish, and setup opens once.
+
+Not tested: refusing notifications, the buttons that open Android settings, large
+fonts, TalkBack and the shrunk release build.
+
 ## Not verified yet
 
 - Background activity start and foreground service start exemptions for an
@@ -177,8 +191,7 @@ screen off.
 - Android 15+ limits on starting foreground services at boot, for `specialUse`.
 - Whether apps can use the pick gesture sensor.
 - Whether ring and notification volumes are linked on this phone.
-- Exact Compose versions, and its effect on app size and memory. Compose is chosen
-  for the app screens. The owner approves the versions first.
+- How much memory the Compose screens use, and the shrunk release build on a phone.
 
 ## Sources
 

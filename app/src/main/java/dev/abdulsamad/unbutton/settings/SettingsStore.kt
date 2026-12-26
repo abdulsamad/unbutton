@@ -10,6 +10,10 @@ class SettingsStore(context: Context) {
         .createDeviceProtectedStorageContext()
         .getSharedPreferences("settings", Context.MODE_PRIVATE)
 
+    var setupDone: Boolean
+        get() = prefs.getBoolean("setup_done", false)
+        set(value) = prefs.edit().putBoolean("setup_done", value).apply()
+
     var waveEnabled: Boolean
         get() = prefs.getBoolean("wave_enabled", false)
         set(value) = prefs.edit().putBoolean("wave_enabled", value).apply()
