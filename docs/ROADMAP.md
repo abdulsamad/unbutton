@@ -16,7 +16,7 @@ Last updated: 2026-12-26. **Next up: stage 5, setup and help.**
        ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 
    Expected: tests pass, 0 lint errors. The known warnings
-   are target SDK, backup rules, `InlinedApi` and `UseKtx` style hints.
+   are target SDK, `InlinedApi` and `UseKtx` style hints.
 4. Take the first unchecked item in the lowest open stage.
 
 **Without a phone** you can write code, unit test it, lint and build. Do not tick
@@ -122,11 +122,11 @@ and panel stay plain Views, so Compose loads only when the app is opened.
   Ask the owner before downloading emulator images
 - [x] Compile against SDK 37.2, which Compose needs
 - [ ] Raise the target SDK from 36 to 37 and retest
-- [ ] Add `dataExtractionRules`, since `allowBackup` is deprecated from Android 12
+- [x] Add `dataExtractionRules`, so no settings are copied to a new phone
 - [x] Keep `WakeLog` out of release builds. It is a testing tool
 - [ ] GitHub Actions running tests and lint. The workflow is written and starts only
   by hand. Run it once, then add pull requests and pushes to `main`
-- [ ] Issue template asking for phone model and Android version
+- [x] Issue template asking for phone model and Android version
 - [x] Release key, `scripts/release.sh` and release workflow. See `docs/RELEASING.md`
 - [ ] Signed release APK published. The owner keeps the key, and it never enters the repo
 - [ ] `v0.1.0` tag and release, social preview image, repo made public

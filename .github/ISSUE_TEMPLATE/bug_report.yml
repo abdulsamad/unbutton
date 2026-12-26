@@ -1,0 +1,100 @@
+name: Bug report
+description: Something doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Open Unbutton first and check the Status list. If something there has a Fix button, try that.
+
+        This report is public, so please leave out personal details, also in screenshots.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Tap the handle
+        2. Tap ...
+        3. ...
+    validations:
+      required: true
+
+  - type: input
+    id: phone
+    attributes:
+      label: Phone model
+      description: Android Settings > About phone shows it.
+    validations:
+      required: true
+
+  - type: input
+    id: android-version
+    attributes:
+      label: Android version
+      placeholder: "14"
+    validations:
+      required: true
+
+  - type: input
+    id: unbutton-version
+    attributes:
+      label: Unbutton version
+      description: Android Settings > Apps > Unbutton shows it.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is it about?
+      options:
+        - Handle or panel
+        - Volume
+        - Lock
+        - Wave to wake
+        - Power menu, flashlight or screenshot
+        - Battery alerts
+        - Setup or settings
+        - Something else
+    validations:
+      required: true
+
+  - type: dropdown
+    id: wake-test
+    attributes:
+      label: Result of "Test wave to wake"
+      description: Only for wave to wake problems. The button is at the bottom of Unbutton's main screen.
+      options:
+        - Woke
+        - Too slow
+        - Too soon after locking
+        - No wave noticed
+        - Wave noticed, but the screen stayed off
+        - The screen stayed dark, even after 20 seconds
+        - The button is missing or turned off
+
+  - type: dropdown
+    id: lock-screen
+    attributes:
+      label: Screen lock
+      options:
+        - None
+        - Swipe
+        - PIN, pattern or password
+        - Not sure
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else
+      description: For example, other apps that show buttons on the screen, or a case or screen protector.
