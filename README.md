@@ -42,6 +42,7 @@ for phones with a dead power button. See the [roadmap](docs/ROADMAP.md).
 |---|---|
 | Accessibility service | Shows the handle, locks the screen, opens the power menu and takes screenshots |
 | Foreground service | Listens for a wave while the screen is off. Runs only when wave to wake is on |
+| Keep awake | Held for up to 25 seconds while you test wave to wake, so the screen can come back on |
 | Notifications | Low-battery alerts, and showing that wave to wake is running |
 | Do Not Disturb access | Optional. Only for changing ring volume while Do Not Disturb blocks it |
 

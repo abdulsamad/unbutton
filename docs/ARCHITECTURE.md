@@ -79,6 +79,14 @@ visible, because Android does not report these changes. Setup and the main scree
 it. If wave to wake is enabled but its service is not running, status shows a problem,
 and Fix starts it again from the foreground, where Android allows it.
 
+### Test wake
+
+A test locks the phone and reports the first wave, or why the last try did not count.
+The user may have no working power button, so a timer opens the wake screen after 20
+seconds. Any screen-on cancels it. A partial wake lock keeps the timer running and is
+held only during a test. An exact alarm is not used, because Android 13 requires a
+special permission for it, even with a listener.
+
 ### Material 3 without the library
 
 The panel follows Material 3 color roles, slider, icon button and shape rules, but
@@ -166,6 +174,10 @@ With "Allow slower waves" on, short locks: 12 covers in 7 locks. All 6 that met 
 rules turned the screen on, about 0.5 seconds after the hand left. Two of them, 1.6 and
 2.4 seconds long, needed the slower setting. The other 6 were ignored as designed: 4
 began within 2 seconds of the screen turning off, and 2 lasted 3.4 and 3.5 seconds.
+
+Test wake screen: with no wave, the screen came back after 20 seconds and showed "No wave
+noticed". Three waves woke the phone in about 0.4 seconds, and a 4.2 second cover showed
+"Too slow". The "Too soon" and "screen stayed off" messages are unit tested only.
 
 Still to test: a wave from deep sleep (this phone may never enter it), 9 of 10
 tries after 10 minutes, a pocket, and a restart.

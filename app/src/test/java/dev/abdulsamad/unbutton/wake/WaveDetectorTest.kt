@@ -8,7 +8,7 @@ class WaveDetectorTest {
     private fun wakes(vararg readings: Pair<Boolean, Long>, windowMs: Long = WaveDetector.QUICK_MS): Int {
         val detector = WaveDetector(settleMs = 2_000)
         detector.onScreenOff(0, windowMs)
-        return readings.count { (near, at) -> detector.onProximityChanged(near, at) }
+        return readings.count { (near, at) -> detector.onProximityChanged(near, at) == Cover.WAVE }
     }
 
     private fun near(at: Long) = true to at
@@ -33,17 +33,25 @@ class WaveDetectorTest {
         assertEquals(0, wakes(near(10), far(60000), windowMs = WaveDetector.SLOW_MS))
     }
 
+    @Test fun `cover during settle time is reported as too soon`() {
+        val detector = WaveDetector(settleMs = 2_000)
+        detector.onScreenOff(0, WaveDetector.QUICK_MS)
+        assertEquals(null, detector.onProximityChanged(false, 10))
+        assertEquals(null, detector.onProximityChanged(true, 1900))
+        assertEquals(Cover.TOO_SOON, detector.onProximityChanged(false, 2300))
+    }
+
     @Test fun `window changes with the next screen off`() {
         val detector = WaveDetector()
-        fun slowWave(start: Long): Boolean {
+        fun slowWave(start: Long): Cover? {
             detector.onProximityChanged(false, start)
             detector.onProximityChanged(true, start + 5000)
             return detector.onProximityChanged(false, start + 7000)
         }
         detector.onScreenOff(0, WaveDetector.QUICK_MS)
-        assertEquals(false, slowWave(0))
+        assertEquals(Cover.TOO_SLOW, slowWave(0))
         detector.onScreenOff(10_000, WaveDetector.SLOW_MS)
-        assertEquals(true, slowWave(10_000))
+        assertEquals(Cover.WAVE, slowWave(10_000))
     }
 
     @Test fun `wave during settle time is ignored`() =

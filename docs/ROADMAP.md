@@ -53,8 +53,7 @@ under "Open decisions".
 - [x] Wave to wake, including after 12 minutes locked
 - [x] Sensitivity setting for slower waves: 1.5 seconds, or 3 with "Allow slower
   waves". The pocket test in stage 6 should be done with it on
-- [ ] Optional pick up or shake, off by default, hidden without the right sensor
-- [ ] "Test wake" screen. The log on the main screen stands in for it now
+- [x] "Test wake" screen
 
 ## Stage 4: power and battery alerts
 
@@ -107,7 +106,7 @@ and panel stay plain Views, so Compose loads only when the app is opened.
   charged, scheduled power-on, and models that start when plugged in. Mark these as
   model-dependent
 - [x] Tip: many phones already have double-tap to wake, so try that first
-- [x] Replace the temporary main screen with status and settings in Compose. The test section with the wake log goes in stage 6
+- [x] Replace the temporary main screen with status and settings in Compose.
 
 ## Stage 6: final testing and release
 
@@ -122,7 +121,7 @@ and panel stay plain Views, so Compose loads only when the app is opened.
 - [x] Compile against SDK 37.2, which Compose needs
 - [ ] Raise the target SDK from 36 to 37 and retest
 - [ ] Add `dataExtractionRules`, since `allowBackup` is deprecated from Android 12
-- [ ] Keep `WakeLog` out of release builds. It is a testing tool
+- [x] Keep `WakeLog` out of release builds. It is a testing tool
 - [ ] GitHub Actions running tests and lint. The workflow is written and starts only
   by hand. Run it once, then add pull requests and pushes to `main`
 - [ ] Issue template asking for phone model and Android version
@@ -139,5 +138,5 @@ and panel stay plain Views, so Compose loads only when the app is opened.
 
 ## Later, not in version 1
 
-Restart through Shizuku, headset-button wake, scheduled lock and wake, per-app
+Pick up or shake to wake, restart through Shizuku, headset-button wake, scheduled lock and wake, per-app
 volume, Back/Home/Recents buttons, Play Store release.

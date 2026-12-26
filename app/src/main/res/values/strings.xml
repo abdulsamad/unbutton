@@ -89,6 +89,24 @@
     <string name="setup_done_double_tap">Many phones can also wake with a double tap. Look for it in your phone settings.</string>
     <string name="setup_done_power">Keep your phone charged. Unbutton cannot turn on a phone that is off.</string>
 
+    <!-- Test wake -->
+    <string name="test_wake_title">Test wave to wake</string>
+    <string name="test_wake_steps">1. Tap the button below. Your phone locks.\n2. Wait 3 seconds.\n3. Pass your hand over the top of the screen, near the front camera.\n4. Unlock your phone if it asks, then come back here to see the result.</string>
+    <string name="test_wake_safety">If your wave does not work, Unbutton tries to turn the screen on after 20 seconds. If it stays dark, plug in a charger, which wakes most phones.</string>
+    <string name="test_wake_start">Lock and test</string>
+    <string name="test_wake_again">Test again</string>
+    <string name="result_woke">Woke in %1$.1f seconds</string>
+    <string name="result_woke_text">Wave to wake works on this phone.</string>
+    <string name="result_slow">Too slow</string>
+    <string name="result_slow_text">Take your hand away within 1.5 seconds, or turn on Allow slower waves in settings.</string>
+    <string name="result_slow_text_3">Take your hand away within 3 seconds.</string>
+    <string name="result_soon">Too soon after locking</string>
+    <string name="result_soon_text">Wait 3 seconds before you wave. Unbutton ignores the first moments, so putting the phone in your pocket does not wake it.</string>
+    <string name="result_not_seen">No wave noticed</string>
+    <string name="result_not_seen_text">Hold your hand close to the top of the screen, then take it away. A case or screen protector can block the sensor.</string>
+    <string name="result_stayed_off">Your wave was noticed, but the screen stayed off</string>
+    <string name="result_stayed_off_text">Android may have blocked it. Check the status list on the main screen, then try again.</string>
+
     <!-- Rescue guide -->
     <string name="guide_title">If your phone turns off</string>
     <string name="guide_text">Unbutton only works while your phone is on. It cannot turn on a phone that is off, so plan ahead if your power button is broken.</string>

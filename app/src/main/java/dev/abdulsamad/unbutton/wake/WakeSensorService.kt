@@ -15,7 +15,9 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
 import dev.abdulsamad.unbutton.MainActivity
@@ -30,6 +32,21 @@ class WakeSensorService : Service(), SensorEventListener {
     private val detector = WaveDetector()
     private lateinit var sensors: SensorManager
     private var proximity: Sensor? = null
+    private val wakeTest = WakeTest()
+
+    /** Ends a test that no wave ended, since the user may have no other way to wake the phone. */
+    private val rescue = Runnable {
+        WakeLog.add(this, "Test timed out")
+        openWakeScreen()
+    }
+    private val handler = Handler(Looper.getMainLooper())
+
+    /** Keeps the timer for [rescue] running while the screen is off. Held only during a test. */
+    private val testLock by lazy {
+        getSystemService(PowerManager::class.java)
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "unbutton:wake-test")
+            .apply { setReferenceCounted(false) }
+    }
 
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -38,6 +55,7 @@ class WakeSensorService : Service(), SensorEventListener {
                 Intent.ACTION_SCREEN_ON -> {
                     sensors.unregisterListener(this@WakeSensorService)
                     WakeLog.add(context, "Screen on")
+                    finishTest()
                 }
             }
         }
@@ -62,6 +80,7 @@ class WakeSensorService : Service(), SensorEventListener {
     override fun onDestroy() {
         running = false
         sensors.unregisterListener(this)
+        stopTestTimer()
         unregisterReceiver(screenReceiver)
         WakeLog.add(this, "Wake service stopped")
         super.onDestroy()
@@ -72,12 +91,29 @@ class WakeSensorService : Service(), SensorEventListener {
     override fun onSensorChanged(event: SensorEvent) {
         val near = event.values[0] < event.sensor.maximumRange
         WakeLog.add(this, if (near) "Covered" else "Uncovered")
-        if (detector.onProximityChanged(near, SystemClock.elapsedRealtime())) {
+        val now = SystemClock.elapsedRealtime()
+        val cover = detector.onProximityChanged(near, now) ?: return
+        wakeTest.onCover(cover, now)
+        if (cover == Cover.WAVE) {
             WakeLog.add(this, "Wave detected")
-            startActivity(
-                Intent(this, WakeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-            )
+            openWakeScreen()
         }
+    }
+
+    private fun openWakeScreen() = startActivity(
+        Intent(this, WakeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+    )
+
+    private fun stopTestTimer() {
+        handler.removeCallbacks(rescue)
+        if (testLock.isHeld) testLock.release()
+    }
+
+    private fun finishTest() {
+        stopTestTimer()
+        if (!testing) return
+        testing = false
+        testResult = wakeTest.onScreenOn(SystemClock.elapsedRealtime())
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
@@ -86,6 +122,12 @@ class WakeSensorService : Service(), SensorEventListener {
         // Read each time, so a changed setting applies the next time the screen turns off.
         val window = if (SettingsStore(this).slowWaves) WaveDetector.SLOW_MS else WaveDetector.QUICK_MS
         detector.onScreenOff(SystemClock.elapsedRealtime(), window)
+        wakeTest.onScreenOff()
+        if (testing) {
+            // The timeout is a backstop, a little longer so the wake screen has time to open.
+            testLock.acquire(TEST_LIMIT_MS + 5_000)
+            handler.postDelayed(rescue, TEST_LIMIT_MS)
+        }
         val registered = proximity?.let {
             sensors.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL)
         } ?: false
@@ -119,6 +161,24 @@ class WakeSensorService : Service(), SensorEventListener {
         /** False while enabled means Android refused to start it or stopped it. Main thread only. */
         var running = false
             private set
+
+        private const val TEST_LIMIT_MS = 20_000L
+        private var testing = false
+
+        /** Result of the last test, or null before one ends. Main thread only. */
+        var testResult: WakeResult? = null
+            private set
+
+        /** The next time the screen is off counts as a test. */
+        fun startTest() {
+            testing = true
+            testResult = null
+        }
+
+        fun cancelTest() {
+            testing = false
+            testResult = null
+        }
 
         fun isSupported(context: Context): Boolean =
             wakeUpProximity(context.getSystemService(SensorManager::class.java)) != null

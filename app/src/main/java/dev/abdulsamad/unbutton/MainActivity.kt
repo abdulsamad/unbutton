@@ -12,6 +12,7 @@ import dev.abdulsamad.unbutton.screens.GuideActivity
 import dev.abdulsamad.unbutton.screens.MainScreen
 import dev.abdulsamad.unbutton.screens.SetupActivity
 import dev.abdulsamad.unbutton.screens.SystemAccess
+import dev.abdulsamad.unbutton.screens.TestWakeActivity
 import dev.abdulsamad.unbutton.screens.UnbuttonTheme
 import dev.abdulsamad.unbutton.screens.drawBehindSystemBars
 import dev.abdulsamad.unbutton.service.UnbuttonAccessibilityService
@@ -22,7 +23,7 @@ import dev.abdulsamad.unbutton.wake.WakeSensorService
 /** Status and settings. Opens setup first. */
 class MainActivity : ComponentActivity() {
     private val access = SystemAccess(this)
-    private var log by mutableStateOf("")
+    private var log by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,6 +44,7 @@ class MainActivity : ComponentActivity() {
                     onOverlayChange = { UnbuttonAccessibilityService.connected?.refreshOverlay() },
                     onWaveChange = { WakeSensorService.sync(this) },
                     onOpenGuide = { startActivity(Intent(this, GuideActivity::class.java)) },
+                    onTestWake = { startActivity(Intent(this, TestWakeActivity::class.java)) },
                     onLock = { DeviceActions.lock() },
                     onClearLog = {
                         WakeLog.clear(this)
@@ -55,6 +57,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        log = WakeLog.read(this)
+        log = if (WakeLog.isEnabled(this)) WakeLog.read(this) else null
     }
 }

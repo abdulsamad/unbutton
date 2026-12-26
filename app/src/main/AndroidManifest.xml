@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <uses-feature
         android:name="android.hardware.sensor.proximity"
@@ -40,6 +41,11 @@
             android:name=".screens.GuideActivity"
             android:exported="false"
             android:label="@string/guide_title" />
+
+        <activity
+            android:name=".screens.TestWakeActivity"
+            android:exported="false"
+            android:label="@string/test_wake_title" />
 
         <activity
             android:name=".action.LockShortcutActivity"

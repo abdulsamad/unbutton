@@ -39,16 +39,17 @@ import dev.abdulsamad.unbutton.R
 import dev.abdulsamad.unbutton.settings.SettingsStore
 import kotlin.math.roundToInt
 
-/** Status with a Fix button for each problem, then the settings and the wake log. */
+/** Status with a Fix button for each problem, then the settings and tests. [log] is null in release builds. */
 @Composable
 fun MainScreen(
     access: SystemAccess,
     settings: SettingsStore,
     waveSupported: Boolean,
-    log: String,
+    log: String?,
     onOverlayChange: () -> Unit,
     onWaveChange: () -> Unit,
     onOpenGuide: () -> Unit,
+    onTestWake: () -> Unit,
     onLock: () -> Unit,
     onClearLog: () -> Unit,
 ) {
@@ -96,16 +97,27 @@ fun MainScreen(
             FilledTonalButton(onLock, Modifier.fillMaxWidth().heightIn(min = 56.dp), enabled = access.accessibilityOn) {
                 Text(stringResource(R.string.action_lock))
             }
-            FilledTonalButton(onClearLog, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                Text(stringResource(R.string.clear_log))
+            if (waveSupported) {
+                FilledTonalButton(
+                    onTestWake,
+                    Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                    enabled = access.accessibilityOn && wave && !access.wakeBlocked,
+                ) {
+                    Text(stringResource(R.string.test_wake_title))
+                }
             }
-            SelectionContainer {
-                Text(
-                    log.ifEmpty { stringResource(R.string.log_empty) },
-                    style = MaterialTheme.typography.bodySmall,
-                    fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            if (log != null) {
+                FilledTonalButton(onClearLog, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                    Text(stringResource(R.string.clear_log))
+                }
+                SelectionContainer {
+                    Text(
+                        log.ifEmpty { stringResource(R.string.log_empty) },
+                        style = MaterialTheme.typography.bodySmall,
+                        fontFamily = FontFamily.Monospace,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     }
