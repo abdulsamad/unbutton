@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:icon="@drawable/ic_lock"
+        android:shortcutId="lock"
+        android:shortcutShortLabel="@string/action_lock">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="dev.abdulsamad.unbutton.action.LockShortcutActivity"
+            android:targetPackage="dev.abdulsamad.unbutton" />
+    </shortcut>
+</shortcuts>

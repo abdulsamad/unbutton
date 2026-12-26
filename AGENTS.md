@@ -1,0 +1,90 @@
+# Unbutton - agent guide
+
+Native Android app that replaces broken power and volume buttons with an
+on-screen handle and sensor gestures. Package: `dev.abdulsamad.unbutton`.
+
+- `PROMPT.md` is the full spec and wins on features and acceptance criteria.
+- `docs/ARCHITECTURE.md` holds the design, device facts, risks and open checks.
+- This is the only agent instruction file. Do not add `CLAUDE.md`.
+
+## Current state
+
+Working: lock (app, tile, shortcut), wave to wake, and the handle and panel with
+volume, power menu, flashlight and screenshot. Battery alerts are a stub.
+`MainActivity` is a temporary settings and test screen with a wake log. The app has no library dependencies beyond the Kotlin standard library.
+JUnit 4 is used for tests only.
+
+## Build
+
+    ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+    adb install -r app/build/outputs/apk/debug/app-debug.apk
+    ./gradlew --stop
+
+Stop Gradle when done to free memory. `gradle.properties` caps it on purpose.
+SDK packages are never downloaded automatically, so ask before raising
+`compileSdk`.
+
+## Layout
+
+Everything lives in `app/src/main/java/dev/abdulsamad/unbutton/`:
+
+| Path | Owns |
+|---|---|
+| `action/` | `DeviceActions`: the single entry point for lock, power menu, screenshot, flashlight |
+| `service/` | `UnbuttonAccessibilityService`: overlay lifetime and global actions |
+| `overlay/` | Handle and panel, plain Views |
+| `ui/` | Shared Views and motion values: `MorphButton`, `LevelSlider`, `Motion` |
+| `volume/` | AudioManager access and stream selection |
+| `wake/` | Sensor foreground service, wave detection, wake activity |
+| `power/` | Low-battery alert rules |
+| `settings/` | Settings in device-protected storage |
+| `MainActivity.kt` | Setup, status and help screens (Compose later) |
+
+To test waking without a hand (debug builds only):
+
+    adb shell am broadcast -n dev.abdulsamad.unbutton/.wake.DebugWakeReceiver
+
+## Invariants
+
+- Overlay, tile, shortcut and app screens all go through `DeviceActions`.
+- The accessibility service never reads the screen:
+  `canRetrieveWindowContent=false` and no event subscriptions.
+- Overlay window type is `TYPE_ACCESSIBILITY_OVERLAY`. Never request
+  `SYSTEM_ALERT_WINDOW`.
+- No INTERNET permission, root, Device Admin, analytics, ads or accounts.
+- Never bypass a PIN, pattern or password. Only request keyguard dismissal.
+- Never imply the app can restart, power off or turn on the phone itself.
+- Code that can run before first unlock reads only device-protected storage.
+- No Compose in `overlay/`, `service/`, `ui/` or `wake/`.
+- Colors are defined only in `res/values/colors.xml`, by role. No color values in
+  layouts, drawables or Kotlin. Icons drawn in white are tinted in code.
+- Animation durations and easing come from `ui/Motion.kt`.
+- `WaveDetector`, `BatteryAlertPolicy`, `StreamSelector` and `HandleSnap` stay
+  free of Android framework types and take time as a parameter, so they run as
+  plain JVM unit tests.
+
+## Working rules
+
+- Ask before adding a dependency, committing or pushing. The project is
+  `GPL-3.0-only`, so anything shipped in the app must be compatible with it.
+- Never commit keystores, tokens or `local.properties`.
+- Build in the order given in `PROMPT.md`. The wake prototype comes first, and
+  its results are reported before other features start.
+- Run unit tests, lint and a debug build after each stage.
+- Verify uncertain platform behavior against current Android docs, then on the
+  device. Record results in `docs/ARCHITECTURE.md`.
+- Report anything that failed or was not tested.
+- UI: Material Design 3 (Expressive) is the core. The `emil-design-eng` and
+  `apple-design` skills add polish on top: press feedback, motion, dragging.
+  Dark, high contrast, 48dp minimum targets, TalkBack, large fonts, reduced motion.
+- After changing the logo or brand colors, run `python3 tools/logo.py`.
+- Never write the owner's personal details or phone model in code, docs, commits
+  or published pages. Say "the test phone".
+- ASCII punctuation only. No em dashes.
+
+## Phone safety (test phone over wireless adb)
+
+Other sessions may share the phone. Reading state is fine, and so is installing
+our own debug build. Do not restart the phone, kill the adb server, uninstall
+apps or change other apps' settings. Ask before anything that interrupts the
+screen.

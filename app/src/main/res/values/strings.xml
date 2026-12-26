@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Unbutton</string>
+    <string name="action_lock">Lock</string>
+    <string name="accessibility_description">Shows the on-screen controls, locks the screen, opens the power menu and takes screenshots. Unbutton does not read your screen.</string>
+    <string name="status_on">Accessibility access is on.</string>
+    <string name="status_off">Turn on Unbutton in accessibility settings to lock the screen.</string>
+    <string name="open_accessibility">Open accessibility settings</string>
+    <string name="wave_to_wake">Wave to wake</string>
+    <string name="wave_unsupported">This phone has no suitable proximity sensor.</string>
+    <string name="clear_log">Clear log</string>
+    <string name="log_empty">No wake events yet.</string>
+    <string name="wake_channel">Wake gestures</string>
+    <string name="wake_notification">Wave to wake is on</string>
+    <string name="controls">Unbutton controls</string>
+    <string name="close_controls">Close controls</string>
+    <string name="action_power">Power menu</string>
+    <string name="action_flashlight">Flashlight</string>
+    <string name="action_screenshot">Screenshot</string>
+    <string name="volume_up">Volume up</string>
+    <string name="volume_down">Volume down</string>
+    <string name="mute">Mute</string>
+    <string name="unmute">Unmute</string>
+    <string name="show_all_volumes">Show all volumes</string>
+    <string name="show_one_volume">Show one volume</string>
+    <string name="stream_media">Media</string>
+    <string name="stream_ring">Ring</string>
+    <string name="stream_notification">Notifications</string>
+    <string name="stream_alarm">Alarm</string>
+    <string name="stream_call">Call</string>
+    <string name="allow_dnd">Do Not Disturb is blocking this. Tap to allow access.</string>
+    <string name="volume_fixed">This phone does not let apps change the volume.</string>
+    <string name="show_handle">Floating handle</string>
+    <string name="hide_on_lock">Hide on lock screen</string>
+    <string name="handle_size">Handle size</string>
+    <string name="handle_opacity">Handle opacity</string>
+</resources>

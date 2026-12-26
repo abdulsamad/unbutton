@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="panel_width">320dp</dimen>
+    <dimen name="panel_margin">12dp</dimen>
+    <dimen name="panel_padding">16dp</dimen>
+    <dimen name="panel_corner">28dp</dimen>
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="action_button">56dp</dimen>
+</resources>

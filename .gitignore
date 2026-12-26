@@ -1,0 +1,23 @@
+# Build output
+.gradle/
+.kotlin/
+build/
+*.apk
+*.aab
+
+# Local config and secrets
+local.properties
+*.jks
+*.keystore
+keystore.properties
+.env*
+
+# IDE and OS
+.idea/
+*.iml
+.DS_Store
+
+# Agent tooling
+.claude/
+.serena/
+graphify-out/

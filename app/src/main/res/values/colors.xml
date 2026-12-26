@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The only place colors are defined. The app, the icon and tools/logo.py all read this file. -->
+<resources>
+    <!-- Brand: the logo -->
+    <color name="brand_yellow">#FFC91F</color>
+    <color name="brand_red">#FF4F3A</color>
+    <color name="brand_ink">#1B1B1F</color>
+    <color name="brand_white">#FFFFFF</color>
+
+    <!-- Interface: Material 3 color roles, dark -->
+    <color name="primary">#FFC91F</color>
+    <color name="on_primary">#3B2F00</color>
+    <color name="secondary_container">#4C4631</color>
+    <color name="on_secondary_container">#F3E7C3</color>
+    <color name="surface">#15130C</color>
+    <color name="surface_container_high">#2A2820</color>
+    <color name="on_surface">#F1ECE0</color>
+    <color name="on_surface_variant">#D3CBB9</color>
+    <color name="outline_variant">#57513F</color>
+</resources>

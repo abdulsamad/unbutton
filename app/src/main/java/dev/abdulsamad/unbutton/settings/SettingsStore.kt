@@ -1,0 +1,42 @@
+package dev.abdulsamad.unbutton.settings
+
+import android.content.Context
+import android.content.SharedPreferences
+
+/** Settings in device-protected storage, readable before the first unlock. Never store secrets here. */
+class SettingsStore(context: Context) {
+    private val prefs: SharedPreferences = context
+        .createDeviceProtectedStorageContext()
+        .getSharedPreferences("settings", Context.MODE_PRIVATE)
+
+    var waveEnabled: Boolean
+        get() = prefs.getBoolean("wave_enabled", false)
+        set(value) = prefs.edit().putBoolean("wave_enabled", value).apply()
+
+    var handleEnabled: Boolean
+        get() = prefs.getBoolean("handle_enabled", true)
+        set(value) = prefs.edit().putBoolean("handle_enabled", value).apply()
+
+    var hideOnLockScreen: Boolean
+        get() = prefs.getBoolean("hide_on_lock_screen", false)
+        set(value) = prefs.edit().putBoolean("hide_on_lock_screen", value).apply()
+
+    /** 0 small, 1 medium, 2 large. */
+    var handleSize: Int
+        get() = prefs.getInt("handle_size", 1)
+        set(value) = prefs.edit().putInt("handle_size", value).apply()
+
+    /** Percent, 20 to 100. */
+    var handleOpacity: Int
+        get() = prefs.getInt("handle_opacity", 70)
+        set(value) = prefs.edit().putInt("handle_opacity", value).apply()
+
+    var handleOnRight: Boolean
+        get() = prefs.getBoolean("handle_on_right", true)
+        set(value) = prefs.edit().putBoolean("handle_on_right", value).apply()
+
+    /** Height on the screen, from 0 at the top to 1 at the bottom. */
+    var handlePosition: Float
+        get() = prefs.getFloat("handle_position", 0.4f)
+        set(value) = prefs.edit().putFloat("handle_position", value).apply()
+}

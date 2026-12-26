@@ -1,0 +1,176 @@
+# Architecture
+
+## Test device (read over adb, 2026-12-26)
+
+| Fact | Value | Effect on the design |
+|---|---|---|
+| Android | 13 (API 33), low-RAM build | Overlay must not need SYSTEM_ALERT_WINDOW |
+| RAM | 3.9 GB total | More than the 2 GB class assumed in PROMPT.md. Still keep the process small |
+| Screen | 720x1600, density override 350 | About 329dp wide, so the panel must fit a narrow screen |
+| Navigation | 3-button | Gesture navigation needs testing separately |
+| Encryption | File-based | Direct boot applies |
+| Proximity | On-change, wake-up | Should wake the CPU without a held wake lock |
+| Accelerometer | Wake-up variant present | Shake is possible, at a battery cost |
+| Significant motion, tilt | Wake-up | Candidates for pick up |
+| Pick gesture | Listed, wake-up | Third-party access not confirmed |
+| Fixed volume | `mUseFixedVolume=false` | Normal volume control works |
+
+## Structure
+
+One Gradle module and one process. Two long-lived components:
+
+```
+ handle/panel   lock tile   shortcut   app screens
+       \            |           |          /
+        +-----------+-----------+---------+
+                         |
+                   DeviceActions
+                    /          \
+ UnbuttonAccessibilityService   CameraManager (flashlight)
+   owns overlay, global actions,
+   battery alerts; starts/stops
+                |
+        WakeSensorService (only when a wake gesture is enabled)
+                |
+          WaveDetector -> WakeActivity (turns screen on)
+```
+
+- `UnbuttonAccessibilityService` is bound by the system and comes back after a
+  restart, so it also restores the wake service. There is no boot receiver.
+- `DeviceActions` calls the connected service. When the service is off, actions
+  return false and the caller sends the user to setup.
+- `VolumeController` wraps AudioManager and does not need the service.
+- The panel uses Views, so Compose loads only when the app is opened.
+
+## Decisions
+
+### Turn the screen on with an activity, not a wake lock
+
+`WakeActivity` uses `turnScreenOn` and `showWhenLocked`, asks for keyguard
+dismissal, then finishes. `ACQUIRE_CAUSES_WAKEUP` is deprecated as of API 33,
+and from Android 14 it needs the `TURN_SCREEN_ON` special access, documented as
+intended for home automation apps. The attribute does not need it.
+
+Tradeoff: this starts an activity from the background, which Android restricts.
+An enabled accessibility service is expected to exempt us. The prototype must
+prove it.
+
+### specialUse foreground service
+
+Apps targeting API 34 or higher must declare a type. `specialUse` covers uses
+no other type fits and has no runtime prerequisite. A Play release would need
+its justification reviewed.
+
+### Device-protected settings
+
+All settings use device-protected storage so controls work before first unlock.
+They contain only preferences, never secrets.
+
+### Material 3 without the library
+
+The panel follows Material 3 color roles, slider, icon button and shape rules, but
+draws them with plain Views in `ui/`. Google's Material library would add weight to
+the process that is always running. Colors are fixed brand colors in one file, not
+wallpaper-based dynamic color, so the look is the same on every phone.
+
+`LevelSlider` extends SeekBar and only replaces the drawing. Touch, keyboard and
+TalkBack support come from Android.
+
+### One overlay window at a time
+
+The handle and the panel are separate small windows, and only one is shown. The
+rest of the screen stays usable, and a touch outside the panel closes it. Neither
+takes focus, so an open keyboard stays open.
+
+`VolumeController` listens for `android.media.VOLUME_CHANGED_ACTION` to stay in
+sync. Android has sent it for years, but it is not public API. If it disappeared,
+sliders would refresh only when the panel opens or is used.
+
+## Behavior rules
+
+- Wave: uncovered to covered and back within 1500 ms. It must end uncovered, so
+  going into or coming out of a pocket does not count.
+- Ignore gestures for 2 seconds after the screen turns off, and while the sensor
+  stays covered.
+- Sensors are registered on screen off and unregistered on screen on.
+- Battery alerts: 20, 10 and 5 percent, once each per discharge cycle. Charging
+  starts a new cycle.
+- Panel closes on an outside tap or after 4 seconds idle. It waits longer if the
+  user asked Android for more time, and stays open while TalkBack is on.
+- Default slider: call, then ringing, then alarm, then media.
+- A released handle goes to the edge it was heading for, so a flick crosses over.
+- The handle and panel are hidden while a screenshot is taken.
+
+## Risks
+
+| Risk | Check or fallback |
+|---|---|
+| Proximity events stop in deep sleep | Prototype: 10 minutes locked and unplugged. Fallback is a partial wake lock plus a battery warning |
+| Background activity start is blocked | Prototype. On API 33 the deprecated wake lock is a fallback |
+| The phone maker's battery management kills the service | Status screen, battery optimization step, overnight test |
+| Pocket wakes | Cover rule, sensitivity setting, 30-minute pocket test |
+| Foreground service cannot start after a restart | Test on device. Restarting needs the owner's approval |
+| Service not started before first unlock | Test on device, same approval |
+
+## Prototype results (2026-12-26, Android 13 test phone, charging, adb connected)
+
+| Check | Result |
+|---|---|
+| Lock from the app | Worked, 3 of 3 |
+| Proximity sensor registers after screen off | Worked every time. Real waves are below |
+| Wake activity turns the screen on, app just opened | Worked, 3 of 3 |
+| Same from the home screen, 20 and 40 seconds locked | Worked, 2 of 2, so not only the grace period after an app is visible |
+| Both services return after an app update | Worked, 1 of 1 |
+
+The wakes above were triggered with the debug-only `DebugWakeReceiver`.
+
+Real hand waves, short locks, no deep sleep: 5 of 7 waves were detected, and all
+5 turned the screen on, within 0.5 seconds. Detected waves covered the sensor
+for 0.5 to 1.1 seconds. The two misses:
+
+- Covered for 1.6 seconds, just over the 1.5 second window.
+- Covered for 2.3 seconds, starting inside the 2 second settle time.
+
+12 minutes 46 seconds locked and unplugged: woke on the first wave. This does
+not prove waking from deep sleep, because the phone never entered it.
+
+Sensor wakeups, screen off, unplugged, wireless adb on, about 50 seconds each:
+
+| Wave to wake | Sensor wakeups | Per second | Deep sleep |
+|---|---|---|---|
+| On | 312 | 6.2 | None |
+| Off | 315 | 6.2 | None |
+
+So the wakeups come from the phone's own software, not from Unbutton. System UI
+holds a wake-up accelerometer all the time and is the likely source, which is not
+proven. Short single runs, so overnight battery use still has to be measured.
+
+Still to test: a wave from deep sleep (this phone may never enter it), 9 of 10
+tries after 10 minutes, a pocket, and a restart.
+
+## Panel results (2026-12-26, Android 13 test phone)
+
+Passed: opening, closing when idle and on an outside tap, volume up, down, slider
+and mute, following a change made elsewhere, all five streams shown, flashlight,
+power menu, screenshot, lock, dragging to the other edge, and landscape.
+
+Not tested: gesture navigation, TalkBack, large fonts, the Do Not Disturb prompt,
+a real call or alarm, "Hide on lock screen", the keyboard, and Android versions
+other than 13.
+
+## Not verified yet
+
+- Background activity start and foreground service start exemptions for an
+  enabled accessibility service, on Android 13 and newer.
+- Android 15+ limits on starting foreground services at boot, for `specialUse`.
+- Whether apps can use the pick gesture sensor.
+- Whether ring and notification volumes are linked on this phone.
+- App library dependencies (Compose). The owner approves these first.
+
+## Sources
+
+- [PowerManager](https://developer.android.com/reference/kotlin/android/os/PowerManager.html)
+- [Manifest.permission](https://developer.android.com/reference/android/Manifest.permission)
+- [Foreground service types](https://developer.android.com/develop/background-work/services/fgs/service-types)
+- [Foreground service changes](https://developer.android.com/develop/background-work/services/fgs/changes)
+- [AccessibilityService](https://developer.android.com/reference/kotlin/android/accessibilityservice/AccessibilityService)

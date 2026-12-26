@@ -1,0 +1,118 @@
+<p align="center">
+  <img src="docs/images/logo-squircle.svg" width="128" height="128" alt="Unbutton logo">
+</p>
+
+<h1 align="center">Unbutton</h1>
+
+<p align="center">
+  Volume and lock controls for Android phones with broken buttons.<br>
+  No root, no ads, no internet access.
+</p>
+
+<p align="center">
+  <img src="docs/images/panel.png" width="320" alt="The Unbutton panel: a volume slider with minus, plus and mute, and buttons for lock, power menu, flashlight and screenshot">
+</p>
+
+Old phones often outlive their buttons. Unbutton puts the power and volume
+buttons on the screen, and lets you wave at the phone to wake it.
+
+> **Status: early development.** The features below work on one test phone. There
+> is no release to download yet, so you have to build it yourself.
+
+## Features
+
+- **Floating handle.** A slim bar on the screen edge. Drag it anywhere, flick it
+  to the other side, and change its size and opacity.
+- **Volume.** One slider for the sound that matters right now, or all five: media,
+  ring, notifications, alarm and call.
+- **Lock.** From the panel, a quick settings tile or an app shortcut.
+- **Wave to wake.** Pass a hand over the top of the screen to turn it on.
+- **Power menu, flashlight and screenshot.** One tap each.
+
+Planned: low-battery alerts, guided setup, a status screen, and a rescue guide
+for phones with a dead power button.
+
+## Permissions
+
+| Permission | Why it is needed |
+|---|---|
+| Accessibility service | Shows the handle, locks the screen, opens the power menu and takes screenshots |
+| Foreground service | Listens for a wave while the screen is off. Runs only when wave to wake is on |
+| Notifications | Shows that wave to wake is running |
+| Do Not Disturb access | Optional. Only for changing ring volume while Do Not Disturb blocks it |
+
+## Privacy
+
+Unbutton cannot read your screen: it does not request that access. It has no
+internet permission, so nothing can leave your phone. There are no analytics,
+ads or accounts.
+
+## Limitations
+
+- It cannot turn on a phone that is off.
+- It cannot restart or power off the phone itself. It opens the system menu, where
+  you choose.
+- It cannot bypass a PIN, pattern or password.
+- Wave to wake needs a proximity sensor that works while the phone sleeps. The
+  option is disabled on phones without one.
+- Slow waves are ignored. Cover and uncover the sensor within 1.5 seconds.
+- The handle stays above the keyboard and can cover its edge. Drag it away if it
+  is in the way.
+
+## Tested on
+
+| Phone | Lock, panel and volume | Wave to wake |
+|---|---|---|
+| Low-RAM phone, Android 13 | Works | Works, including after 12 minutes locked. Not yet proven from deep sleep, in a pocket or overnight |
+
+## Build
+
+You need JDK 17 and the Android SDK (platform 36, build tools 36.0.0) with
+`ANDROID_HOME` set. Android Studio is optional.
+
+```sh
+./gradlew :app:assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Then open Unbutton, tap **Open accessibility settings** and turn it on.
+
+Run the tests and lint with:
+
+```sh
+./gradlew :app:testDebugUnitTest :app:lintDebug
+```
+
+## Change the look
+
+| To change | Edit |
+|---|---|
+| Any color, including the logo | `app/src/main/res/values/colors.xml` |
+| Panel and button sizes | `app/src/main/res/values/dimens.xml` |
+| Animation speed and easing | `app/src/main/java/dev/abdulsamad/unbutton/ui/Motion.kt` |
+| Logo shape | `ic_launcher_foreground.xml` and `ic_launcher_monochrome.xml` in `app/src/main/res/drawable/` |
+
+After changing the logo or its colors, run `python3 tools/logo.py` to rebuild the
+files in `docs/images`.
+
+<details>
+<summary>Logo files</summary>
+
+| File in `docs/images` | Use |
+|---|---|
+| `logo-squircle.svg`, `logo-circle.svg`, `logo-rounded.svg` | Masked logo, ready to place anywhere |
+| `logo-full.svg`, `icon-512.png` | Unmasked square, for stores that crop it themselves |
+| `logo-mark.svg`, `logo-mark-dark.svg` | No background, for light and dark pages |
+| `logo-black.svg`, `logo-white.svg` | Single color |
+| `social-preview.png` | GitHub link preview |
+
+</details>
+
+How it works inside: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+
+## License
+
+Copyright (C) 2026 Unbutton contributors
+
+Unbutton is free software under the [GNU General Public License v3.0](LICENSE)
+(`GPL-3.0-only`). It comes with no warranty.
