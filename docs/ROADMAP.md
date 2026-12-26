@@ -3,7 +3,7 @@
 The one place for what is done and what is next. Update it in the same commit as
 the work it describes.
 
-Last updated: 2026-12-26. **Next up: stage 4, power and battery alerts.**
+Last updated: 2026-12-26. **Next up: stage 5, setup and help.**
 
 ## Picking this up
 
@@ -59,18 +59,25 @@ under "Open decisions".
 ## Stage 4: power and battery alerts
 
 - [x] Power menu from the panel
-- [ ] `BatteryAlertPolicy` with unit tests: alert at 20, 10 and 5 percent, once each
+- [x] `BatteryAlertPolicy` with unit tests: alert at 20, 10 and 5 percent, once each
   per discharge cycle. Charging starts a new cycle. If the level jumps past several
   thresholds at once, alert only for the lowest
-- [ ] Remember which alerts were shown, so a restarted process does not repeat them
-- [ ] Notifications for 20 and 10 percent. A loud alert for 5 percent, with a setting
+- [x] Remember which alerts were shown, so a restarted process does not repeat them
+- [x] Notifications for 20 and 10 percent. A loud alert for 5 percent, with a setting
   to turn it off
-- [ ] Battery listening owned by the accessibility service, with no polling
-- [ ] Debug-only trigger for alerts, like `DebugWakeReceiver`
-- [ ] "My power button is broken" setting. When on, warn before the power menu:
+- [x] Battery listening owned by the accessibility service, with no polling
+- [x] A way to test without draining the phone. No app code needed, Android can fake
+  the level. Ask the owner first, because the 5 percent alert is loud:
+
+      adb shell dumpsys battery unplug
+      adb shell dumpsys battery set level 20
+      adb shell dumpsys battery reset
+
+- [x] "My power button is broken" setting. When on, warn before the power menu:
   "Your power button may not turn this phone back on. Choose Restart, not Power
   off."
-- [ ] Alerts seen and heard on a phone, including the loud one (phone)
+- [x] Alerts shown on a phone, with the alarm sound playing at 5 percent
+- [ ] The 5 percent alert with the loud setting off (phone)
 
 ## Stage 5: setup and help
 

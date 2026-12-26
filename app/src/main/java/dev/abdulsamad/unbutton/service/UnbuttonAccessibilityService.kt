@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.view.accessibility.AccessibilityEvent
 import dev.abdulsamad.unbutton.overlay.OverlayController
+import dev.abdulsamad.unbutton.power.BatteryAlerts
 import dev.abdulsamad.unbutton.wake.WakeSensorService
 
 /**
@@ -13,17 +14,20 @@ import dev.abdulsamad.unbutton.wake.WakeSensorService
  */
 class UnbuttonAccessibilityService : AccessibilityService() {
     private var overlay: OverlayController? = null
+    private var batteryAlerts: BatteryAlerts? = null
 
     override fun onServiceConnected() {
         connected = this
         WakeSensorService.sync(this)
         overlay = OverlayController(this).also { it.start() }
-        // TODO: start battery alerts.
+        batteryAlerts = BatteryAlerts(this).also { it.start() }
     }
 
     override fun onUnbind(intent: Intent?): Boolean {
         overlay?.stop()
         overlay = null
+        batteryAlerts?.stop()
+        batteryAlerts = null
         connected = null
         return super.onUnbind(intent)
     }

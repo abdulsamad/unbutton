@@ -93,6 +93,24 @@
             android:text="@string/wave_unsupported"
             android:visibility="gone" />
 
+        <Switch
+            android:id="@+id/power_button_broken"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="56dp"
+            android:text="@string/power_button_broken"
+            android:textAppearance="@style/Text.Title" />
+
+        <Switch
+            android:id="@+id/loud_alert"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="56dp"
+            android:text="@string/loud_alert"
+            android:textAppearance="@style/Text.Title" />
+
         <Button
             android:id="@+id/clear_log"
             style="@style/FilledButton"

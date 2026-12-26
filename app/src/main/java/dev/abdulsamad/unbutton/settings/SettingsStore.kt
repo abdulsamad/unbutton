@@ -2,6 +2,7 @@ package dev.abdulsamad.unbutton.settings
 
 import android.content.Context
 import android.content.SharedPreferences
+import dev.abdulsamad.unbutton.power.BatteryAlertPolicy
 
 /** Settings in device-protected storage, readable before the first unlock. Never store secrets here. */
 class SettingsStore(context: Context) {
@@ -39,4 +40,17 @@ class SettingsStore(context: Context) {
     var handlePosition: Float
         get() = prefs.getFloat("handle_position", 0.4f)
         set(value) = prefs.edit().putFloat("handle_position", value).apply()
+
+    var powerButtonBroken: Boolean
+        get() = prefs.getBoolean("power_button_broken", false)
+        set(value) = prefs.edit().putBoolean("power_button_broken", value).apply()
+
+    var loudCriticalAlert: Boolean
+        get() = prefs.getBoolean("loud_critical_alert", true)
+        set(value) = prefs.edit().putBoolean("loud_critical_alert", value).apply()
+
+    /** See [BatteryAlertPolicy.lastAlert]. */
+    var lastBatteryAlert: Int
+        get() = prefs.getInt("last_battery_alert", BatteryAlertPolicy.NONE)
+        set(value) = prefs.edit().putInt("last_battery_alert", value).apply()
 }

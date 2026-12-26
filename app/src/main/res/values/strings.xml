@@ -34,4 +34,14 @@
     <string name="hide_on_lock">Hide on lock screen</string>
     <string name="handle_size">Handle size</string>
     <string name="handle_opacity">Handle opacity</string>
+    <string name="power_warning">Your power button may not turn this phone back on. Choose Restart, not Power off.</string>
+    <string name="power_continue">Open power menu</string>
+    <string name="power_button_broken">My power button is broken</string>
+    <string name="loud_alert">Loud alert at 5 percent battery</string>
+    <string name="battery_channel">Low battery</string>
+    <string name="battery_channel_loud">Very low battery (loud)</string>
+    <string name="battery_title">Battery at %1$d%%</string>
+    <string name="battery_text">Charge your phone soon.</string>
+    <string name="battery_text_critical">Charge your phone now.</string>
+    <string name="battery_text_broken_button">Charge now. If the phone turns off, your power button may not turn it back on.</string>
 </resources>

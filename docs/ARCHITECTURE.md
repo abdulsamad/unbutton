@@ -93,8 +93,11 @@ sliders would refresh only when the panel opens or is used.
 - Ignore gestures for 2 seconds after the screen turns off, and while the sensor
   stays covered.
 - Sensors are registered on screen off and unregistered on screen on.
-- Battery alerts: 20, 10 and 5 percent, once each per discharge cycle. Charging
-  starts a new cycle.
+- Battery alerts: 20, 10 and 5 percent, once each per discharge cycle. Plugging in
+  starts a new cycle and clears the alert. The last alert is saved, so a restarted
+  process does not repeat it.
+- The loud 5 percent alert plays the alarm sound at alarm volume through its
+  notification channel, so it is heard when the ringer is silent.
 - Panel closes on an outside tap or after 4 seconds idle. It waits longer if the
   user asked Android for more time, and stays open while TalkBack is on.
 - Default slider: call, then ringing, then alarm, then media.
@@ -157,6 +160,15 @@ power menu, screenshot, lock, dragging to the other edge, and landscape.
 Not tested: gesture navigation, TalkBack, large fonts, the Do Not Disturb prompt,
 a real call or alarm, "Hide on lock screen", the keyboard, and Android versions
 other than 13.
+
+## Battery results (2026-12-26, Android 13 test phone, faked levels)
+
+Passed: no alert at 21 percent, one alert each at 20, 10 and 5, no repeat at 19,
+alarm sound playing at 5, and plugging in clears the alert. The power button warning
+shows in the panel, stays open long enough to read, and opens the power menu.
+
+Not tested: a real discharge, the loud setting turned off, and alerts with the
+screen off.
 
 ## Not verified yet
 

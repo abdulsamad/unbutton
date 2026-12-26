@@ -28,8 +28,12 @@ buttons on the screen, and lets you wave at the phone to wake it.
 - **Lock.** From the panel, a quick settings tile or an app shortcut.
 - **Wave to wake.** Pass a hand over the top of the screen to turn it on.
 - **Power menu, flashlight and screenshot.** One tap each.
+- **Low-battery alerts.** At 20, 10 and 5 percent, with a loud one at 5 that you can
+  turn off. A phone with a dead power button may not start again once it is empty.
+- **Power button warning.** If yours is broken, Unbutton reminds you to choose
+  Restart instead of Power off.
 
-Planned: low-battery alerts, guided setup, a status screen, and a rescue guide
+Planned: guided setup, a status screen, and a rescue guide
 for phones with a dead power button. See the [roadmap](docs/ROADMAP.md).
 
 ## Permissions
@@ -38,7 +42,7 @@ for phones with a dead power button. See the [roadmap](docs/ROADMAP.md).
 |---|---|
 | Accessibility service | Shows the handle, locks the screen, opens the power menu and takes screenshots |
 | Foreground service | Listens for a wave while the screen is off. Runs only when wave to wake is on |
-| Notifications | Shows that wave to wake is running |
+| Notifications | Low-battery alerts, and showing that wave to wake is running |
 | Do Not Disturb access | Optional. Only for changing ring volume while Do Not Disturb blocks it |
 
 ## Privacy

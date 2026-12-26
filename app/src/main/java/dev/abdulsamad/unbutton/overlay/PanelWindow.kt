@@ -18,6 +18,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.FrameLayout
 import dev.abdulsamad.unbutton.R
 import dev.abdulsamad.unbutton.action.DeviceActions
+import dev.abdulsamad.unbutton.settings.SettingsStore
 import dev.abdulsamad.unbutton.ui.Motion
 import dev.abdulsamad.unbutton.ui.MorphButton
 import dev.abdulsamad.unbutton.volume.VolumeController
@@ -48,6 +49,7 @@ internal class PanelWindow(
             if (cameraId == DeviceActions.flashCameraId(context)) flashlight.isSelected = enabled
         }
     }
+    private val powerWarning get() = view.findViewById<View>(R.id.power_warning)
     private val flashlight get() = view.findViewById<MorphButton>(R.id.flashlight)
 
     fun open() {
@@ -117,10 +119,25 @@ internal class PanelWindow(
             }
         }
         onClick(R.id.lock) { closeNow(); DeviceActions.lock() }
-        onClick(R.id.power) { closeNow(); DeviceActions.openPowerMenu() }
+        onClick(R.id.power) {
+            if (SettingsStore(context).powerButtonBroken) togglePowerWarning() else openPowerMenu()
+        }
+        onClick(R.id.power_continue) { openPowerMenu() }
         onClick(R.id.screenshot) { onScreenshot() }
         onClick(R.id.flashlight) { DeviceActions.setFlashlight(context, !flashlight.isSelected) }
         flashlight.isEnabled = DeviceActions.flashCameraId(context) != null
+    }
+
+    private fun openPowerMenu() {
+        closeNow()
+        DeviceActions.openPowerMenu()
+    }
+
+    /** Powering off could strand a phone with a broken power button, so explain that first. */
+    private fun togglePowerWarning() {
+        powerWarning.visibility = if (powerWarning.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+        place()
+        restartIdleTimer()
     }
 
     private fun onClick(id: Int, action: () -> Unit) =
@@ -146,15 +163,17 @@ internal class PanelWindow(
     private fun restartIdleTimer() {
         handler.removeCallbacks(closeWhenIdle)
         if (!open || accessibility.isTouchExplorationEnabled) return
+        val idle = if (powerWarning.visibility == View.VISIBLE) IDLE_READING_MS else IDLE_MS
         val delay = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            accessibility.getRecommendedTimeoutMillis(IDLE_MS, AccessibilityManager.FLAG_CONTENT_CONTROLS)
+            accessibility.getRecommendedTimeoutMillis(idle, AccessibilityManager.FLAG_CONTENT_CONTROLS)
         } else {
-            IDLE_MS
+            idle
         }
         handler.postDelayed(closeWhenIdle, delay.toLong())
     }
 
     private companion object {
         const val IDLE_MS = 4_000
+        const val IDLE_READING_MS = 12_000
     }
 }

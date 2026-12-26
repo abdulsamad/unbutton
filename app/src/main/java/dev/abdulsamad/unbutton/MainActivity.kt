@@ -32,11 +32,19 @@ class MainActivity : Activity() {
             refresh()
         }
 
+        // Battery alerts and the wake notice both need this.
+        if (savedInstanceState == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
+        }
+
         val settings = SettingsStore(this)
         bindSwitch(R.id.handle, settings.handleEnabled) { settings.handleEnabled = it }
         bindSwitch(R.id.hide_on_lock, settings.hideOnLockScreen) { settings.hideOnLockScreen = it }
         bindSlider(R.id.handle_size, settings.handleSize) { settings.handleSize = it }
         bindSlider(R.id.handle_opacity, settings.handleOpacity) { settings.handleOpacity = it }
+
+        bindSwitch(R.id.power_button_broken, settings.powerButtonBroken) { settings.powerButtonBroken = it }
+        bindSwitch(R.id.loud_alert, settings.loudCriticalAlert) { settings.loudCriticalAlert = it }
 
         val supported = WakeSensorService.isSupported(this)
         findViewById<View>(R.id.wave_unsupported).visibility = if (supported) View.GONE else View.VISIBLE
@@ -46,9 +54,6 @@ class MainActivity : Activity() {
             setOnCheckedChangeListener { _, enabled ->
                 settings.waveEnabled = enabled
                 WakeSensorService.sync(this@MainActivity)
-                if (enabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
-                }
             }
         }
     }

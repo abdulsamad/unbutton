@@ -153,5 +153,26 @@
                     android:text="@string/action_screenshot" />
             </LinearLayout>
         </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/power_warning"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:accessibilityLiveRegion="polite"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/power_warning"
+                android:textAppearance="@style/Text.Title" />
+
+            <Button
+                android:id="@+id/power_continue"
+                style="@style/FilledButton"
+                android:text="@string/power_continue" />
+        </LinearLayout>
     </LinearLayout>
 </dev.abdulsamad.unbutton.overlay.PanelView>

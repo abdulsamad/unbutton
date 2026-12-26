@@ -11,7 +11,8 @@ on-screen handle and sensor gestures. Package: `dev.abdulsamad.unbutton`.
 ## Current state
 
 Working: lock (app, tile, shortcut), wave to wake, and the handle and panel with
-volume, power menu, flashlight and screenshot. Battery alerts are a stub.
+volume, power menu, flashlight and screenshot. Low-battery alerts and the
+power button warning.
 `MainActivity` is a temporary settings and test screen with a wake log. The app has no library dependencies beyond the Kotlin standard library.
 JUnit 4 is used for tests only.
 
