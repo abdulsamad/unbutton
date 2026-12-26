@@ -37,6 +37,11 @@
             android:exported="false" />
 
         <activity
+            android:name=".screens.GuideActivity"
+            android:exported="false"
+            android:label="@string/guide_title" />
+
+        <activity
             android:name=".action.LockShortcutActivity"
             android:excludeFromRecents="true"
             android:exported="false"

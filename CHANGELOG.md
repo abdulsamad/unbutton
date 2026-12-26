@@ -15,4 +15,5 @@ from its section below.
 - Low-battery alerts at 20, 10 and 5 percent.
 - Guided setup that asks which buttons are broken and explains each permission.
 - Status screen that shows what is off, with a Fix button for each problem.
+- Guide for when the phone turns off and the power button is broken.
 - A reminder to choose Restart when the power button is broken.

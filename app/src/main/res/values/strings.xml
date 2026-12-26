@@ -86,4 +86,19 @@
     <string name="setup_done_wave">When the screen is off, wave your hand over the top of the phone to wake it.</string>
     <string name="setup_done_double_tap">Many phones can also wake with a double tap. Look for it in your phone settings.</string>
     <string name="setup_done_power">Keep your phone charged. Unbutton cannot turn on a phone that is off.</string>
+
+    <!-- Rescue guide -->
+    <string name="guide_title">If your phone turns off</string>
+    <string name="guide_text">Unbutton only works while your phone is on. It cannot turn on a phone that is off, so plan ahead if your power button is broken.</string>
+    <string name="guide_depends">Depends on your phone</string>
+    <string name="guide_charge_title">Keep it charged</string>
+    <string name="guide_charge_text">Charge your phone when you see a low-battery alert. If you need to restart, choose Restart, not Power off.</string>
+    <string name="guide_double_tap_title">Try double tap to wake</string>
+    <string name="guide_double_tap_text">This wakes the screen while the phone is on. Search your phone settings for \"tap to wake\" or \"double tap\". If your phone has it, try it before wave to wake.</string>
+    <string name="guide_schedule_title">Set a power-on time</string>
+    <string name="guide_schedule_text">Some phones can turn themselves on at a set time each day. Search your phone settings for \"scheduled power\". Set it up now, because you cannot do it while the phone is off.</string>
+    <string name="guide_plug_title">Plug in a charger</string>
+    <string name="guide_plug_text">Some phones turn on when you plug them in. If the battery is empty, give it a few minutes first. Do not turn your phone off just to test this, because it may not turn back on.</string>
+    <string name="guide_repair_title">Get the button repaired</string>
+    <string name="guide_repair_text">If nothing here turns your phone on, a repair shop can check the power button.</string>
 </resources>

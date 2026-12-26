@@ -103,10 +103,10 @@ and panel stay plain Views, so Compose loads only when the app is opened.
 - [ ] Show when Android refuses to start the wake service. Built as "Not running" on
   the status screen. Not seen on a phone yet, since the service cannot be stopped from
   outside (phone)
-- [ ] Rescue guide: the app cannot turn on a phone that is off. Cover keeping it
+- [x] Rescue guide: the app cannot turn on a phone that is off. Cover keeping it
   charged, scheduled power-on, and models that start when plugged in. Mark these as
   model-dependent
-- [ ] Tip: many phones already have double-tap to wake, so try that first
+- [x] Tip: many phones already have double-tap to wake, so try that first
 - [x] Replace the temporary main screen with status and settings in Compose. The test section with the wake log goes in stage 6
 
 ## Stage 6: final testing and release

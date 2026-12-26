@@ -48,6 +48,7 @@ fun MainScreen(
     log: String,
     onOverlayChange: () -> Unit,
     onWaveChange: () -> Unit,
+    onOpenGuide: () -> Unit,
     onLock: () -> Unit,
     onClearLog: () -> Unit,
 ) {
@@ -68,6 +69,10 @@ fun MainScreen(
             // Listed even when off, so using the switch below does not move the settings.
             if (waveSupported) {
                 Status(R.string.wave_to_wake, R.string.status_wake_off, !access.wakeBlocked, onWaveChange, enabled = wave)
+            }
+
+            FilledTonalButton(onOpenGuide, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                Text(stringResource(R.string.guide_title))
             }
 
             Heading(R.string.settings_title, Modifier.padding(top = 16.dp))
@@ -104,7 +109,7 @@ fun MainScreen(
 }
 
 @Composable
-private fun Heading(@StringRes text: Int, modifier: Modifier = Modifier) {
+internal fun Heading(@StringRes text: Int, modifier: Modifier = Modifier) {
     Text(
         stringResource(text),
         modifier.semantics { heading() },

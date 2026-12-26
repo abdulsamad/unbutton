@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.abdulsamad.unbutton.action.DeviceActions
+import dev.abdulsamad.unbutton.screens.GuideActivity
 import dev.abdulsamad.unbutton.screens.MainScreen
 import dev.abdulsamad.unbutton.screens.SetupActivity
 import dev.abdulsamad.unbutton.screens.SystemAccess
@@ -41,6 +42,7 @@ class MainActivity : ComponentActivity() {
                     log = log,
                     onOverlayChange = { UnbuttonAccessibilityService.connected?.refreshOverlay() },
                     onWaveChange = { WakeSensorService.sync(this) },
+                    onOpenGuide = { startActivity(Intent(this, GuideActivity::class.java)) },
                     onLock = { DeviceActions.lock() },
                     onClearLog = {
                         WakeLog.clear(this)

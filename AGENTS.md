@@ -13,7 +13,8 @@ on-screen handle and sensor gestures. Package: `dev.abdulsamad.unbutton`.
 Working: lock (app, tile, shortcut), wave to wake, and the handle and panel with
 volume, power menu, flashlight and screenshot. Low-battery alerts and the
 power button warning.
-`MainActivity` shows status, settings and a test section with the wake log. Setup opens
+`MainActivity` shows status, settings and a test section with the wake log.
+`GuideActivity` is the rescue guide. Setup opens
 on first launch. Both are Compose. Library dependencies are Compose Material 3
 and `activity-compose` only.
 JUnit 4 is used for tests only.
