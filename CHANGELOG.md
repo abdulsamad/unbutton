@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to Unbutton are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/). Each release's notes on GitHub are taken
+from its section below.
+
+## [Unreleased]
+
+### Added
+
+- Floating handle and panel with volume, lock, power menu, flashlight and screenshot.
+- Lock from a quick settings tile or an app shortcut.
+- Wave to wake.
+- Low-battery alerts at 20, 10 and 5 percent.
+- Guided setup that asks which buttons are broken and explains each permission.
+- A reminder to choose Restart when the power button is broken.

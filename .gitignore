@@ -4,11 +4,14 @@
 build/
 *.apk
 *.aab
+/dist/
 
 # Local config and secrets
 local.properties
 *.jks
 *.keystore
+*.p12
+signing.env
 keystore.properties
 .env*
 

@@ -88,8 +88,9 @@ and panel stay plain Views, so Compose loads only when the app is opened.
   `activity-compose` 1.13.1. Anything beyond these, such as a navigation library,
   needs separate approval
 - [x] Compose theme that reads its colors from `res/values/colors.xml`
-- [ ] Shrink the release build with R8 and record the APK size and memory use before
-  and after Compose
+- [x] Shrink the release build with R8. The APK is 1.8 MB with the setup screens,
+  and was 0.3 MB before any Compose screen
+- [ ] Record memory use before and after Compose, and test the shrunk build (phone)
 - [x] Ask which buttons are broken: power, volume up, volume down. Turn on only
   what is needed
 - [ ] Explain in plain words why accessibility access is needed and that the app
@@ -121,9 +122,11 @@ and panel stay plain Views, so Compose loads only when the app is opened.
 - [ ] Raise the target SDK from 36 to 37 and retest
 - [ ] Add `dataExtractionRules`, since `allowBackup` is deprecated from Android 12
 - [ ] Keep `WakeLog` out of release builds. It is a testing tool
-- [ ] GitHub Actions running tests and lint
+- [ ] GitHub Actions running tests and lint. The workflow is written and starts only
+  by hand. Run it once, then add pull requests and pushes to `main`
 - [ ] Issue template asking for phone model and Android version
-- [ ] Signed release APK. The owner keeps the key, and it never enters the repo
+- [x] Release key, `scripts/release.sh` and release workflow. See `docs/RELEASING.md`
+- [ ] Signed release APK published. The owner keeps the key, and it never enters the repo
 - [ ] `v0.1.0` tag and release, social preview image, repo made public
 
 ## To evaluate after the pocket and overnight tests

@@ -72,7 +72,11 @@ To test waking without a hand (debug builds only):
 
 - Ask before adding a dependency, committing or pushing. The project is
   `GPL-3.0-only`, so anything shipped in the app must be compatible with it.
-- Never commit keystores, tokens or `local.properties`.
+- Never commit keystores, tokens or `local.properties`. Never read, print, move or
+  copy anything in `~/.android/keystores/`.
+- Ask before starting a GitHub workflow, creating or publishing a release, pushing a
+  tag, or changing signing. See `docs/RELEASING.md`.
+- Add user-visible changes to `CHANGELOG.md` under `## [Unreleased]`.
 - Follow the order in `docs/ROADMAP.md` and update it with each change.
 - Commits have no co-author or tool attribution lines, and use an author email the
   owner has approved for public history.
