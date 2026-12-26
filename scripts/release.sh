@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
-# Build and verify a Unbutton release, and upload it to GitHub Releases as a draft.
+# Build and verify an Unbutton release, and upload it to GitHub Releases as a draft.
 # Normally run by .github/workflows/release.yml; publishing the draft is done by hand.
 #
 #   scripts/release.sh 1.2.3            build, verify, create the draft release for v1.2.3
 #   scripts/release.sh 1.2.3 --dry-run  build and verify only; no git checks, no tag, no upload
+#   scripts/release.sh 1.2.3 --publish  no build: verify what is in dist/ and create the draft
+#
+# The workflow runs --dry-run and --publish on separate machines, so the build, which runs code
+# from plugins and libraries, never shares one with the token that can publish.
 #
 # Needs: ~/.android/keystores/unbutton/{release.keystore,signing.env}, the Android SDK build-tools (apksigner),
 # and an authenticated `gh`. See docs/RELEASING.md.
@@ -16,9 +20,15 @@ EXPECTED_CERT_SHA256="89ee78d067ea4f7ad5ed207b1b552804e4c8d5683f6a611f8898a21bf9
 die() { echo "release: $*" >&2; exit 1; }
 
 VERSION="${1:-}"
+BUILD=true
 DRY_RUN=false
-[[ "${2:-}" == "--dry-run" ]] && DRY_RUN=true
-[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "usage: scripts/release.sh MAJOR.MINOR.PATCH [--dry-run]"
+case "${2:-}" in
+    "") ;;
+    --dry-run) DRY_RUN=true ;;
+    --publish) BUILD=false ;;
+    *) die "unknown option $2" ;;
+esac
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "usage: scripts/release.sh MAJOR.MINOR.PATCH [--dry-run | --publish]"
 TAG="v$VERSION"
 
 cd "$(git rev-parse --show-toplevel)"
@@ -49,33 +59,38 @@ if ! $DRY_RUN; then
 fi
 
 # --- build -------------------------------------------------------------------------------------
-# Plugins and libraries run code during the build, so keep the GitHub token away from them.
-env -u GH_TOKEN -u GITHUB_TOKEN ./gradlew --no-daemon --no-build-cache clean testDebugUnitTest lintRelease assembleRelease
+OUT="dist/unbutton.apk"
+if $BUILD; then
+    # For runs on your own machine. In the workflow, the build job never gets a publishing token.
+    env -u GH_TOKEN -u GITHUB_TOKEN ./gradlew --no-daemon --no-build-cache clean testDebugUnitTest lintRelease assembleRelease
 
-APK="app/build/outputs/apk/release/app-release.apk"
-MAPPING="app/build/outputs/mapping/release/mapping.txt"
-[[ -f "$APK" ]] || die "no signed release APK at $APK"
+    APK="app/build/outputs/apk/release/app-release.apk"
+    MAPPING="app/build/outputs/mapping/release/mapping.txt"
+    [[ -f "$APK" ]] || die "no signed release APK at $APK"
+    rm -rf dist
+    mkdir dist
+    cp "$APK" "$OUT"
+    (cd dist && shasum -a 256 unbutton.apk > unbutton.apk.sha256)
+    if [[ -f "$MAPPING" ]]; then cp "$MAPPING" dist/unbutton-mapping.txt; fi
+fi
+[[ -f "$OUT" && -f "$OUT.sha256" ]] || die "no built release in dist/; run without --publish first"
 
 # --- verify the signature ----------------------------------------------------------------------
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
 APKSIGNER=$(ls -d "$SDK"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1)
 [[ -x "$APKSIGNER" ]] || die "apksigner not found under $SDK/build-tools"
-"$APKSIGNER" verify --verbose "$APK" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" \
+"$APKSIGNER" verify --verbose "$OUT" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" \
     || die "APK is not v2-signed"
 # build-tools 37 prints "V2 Signer: certificate ...", older ones "Signer #1 certificate ...". Every
 # signer is kept, so a second, different certificate also fails the comparison.
-ACTUAL=$("$APKSIGNER" verify --print-certs "$APK" \
+ACTUAL=$("$APKSIGNER" verify --print-certs "$OUT" \
     | awk -F': ' '!/^Source Stamp/ && /certificate SHA-256 digest/ {print tolower($NF)}' | sort -u)
 [[ "$ACTUAL" == "$EXPECTED_CERT_SHA256" ]] || die "APK is signed with an unexpected certificate ($ACTUAL)"
 
-# --- stage the assets --------------------------------------------------------------------------
-mkdir -p dist
-OUT="dist/unbutton.apk"
-cp "$APK" "$OUT"
-(cd dist && shasum -a 256 "unbutton.apk" > "unbutton.apk.sha256")
-[[ -f "$MAPPING" ]] && cp "$MAPPING" "dist/unbutton-mapping.txt"
+[[ "$("${APKSIGNER%/*}/aapt2" dump badging "$OUT")" == *" versionName='$VERSION' "* ]] || die "$OUT is not version $VERSION"
+(cd dist && shasum -a 256 -c unbutton.apk.sha256 >/dev/null) || die "$OUT does not match its checksum"
 SHA=$(cut -d' ' -f1 "$OUT.sha256")
-echo "release: built $OUT"
+echo "release: verified $OUT"
 echo "release: sha256 $SHA"
 
 if $DRY_RUN; then

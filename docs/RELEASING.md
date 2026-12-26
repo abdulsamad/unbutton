@@ -4,6 +4,11 @@ The **Release** workflow builds and signs the app on GitHub with `scripts/releas
 and leaves a draft release. You test the draft's APK on a phone, then publish it. The
 same script also works from your own machine.
 
+The workflow has two jobs on separate machines. **build** has the signing key and runs
+Gradle, but its GitHub token can only read. **draft** can publish, but never runs Gradle
+and checks the signature again first. Code from a library still runs next to the key
+during the build, so review dependency changes before you approve a run.
+
 ## Signing key
 
 The key is not in this repo. It lives in its own folder:
