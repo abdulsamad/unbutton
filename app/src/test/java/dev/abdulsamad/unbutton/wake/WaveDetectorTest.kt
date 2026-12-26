@@ -5,9 +5,9 @@ import org.junit.Test
 
 class WaveDetectorTest {
     /** Screen goes off at 0, then each reading is (near, time in ms). */
-    private fun wakes(vararg readings: Pair<Boolean, Long>): Int {
-        val detector = WaveDetector(windowMs = 1_500, settleMs = 2_000)
-        detector.onScreenOff(0)
+    private fun wakes(vararg readings: Pair<Boolean, Long>, windowMs: Long = WaveDetector.QUICK_MS): Int {
+        val detector = WaveDetector(settleMs = 2_000)
+        detector.onScreenOff(0, windowMs)
         return readings.count { (near, at) -> detector.onProximityChanged(near, at) }
     }
 
@@ -21,6 +21,30 @@ class WaveDetectorTest {
 
     @Test fun `slower than the window is ignored`() =
         assertEquals(0, wakes(far(10), near(5000), far(6501)))
+
+    @Test fun `slow setting accepts a wave of exactly 3 seconds`() =
+        assertEquals(1, wakes(far(10), near(5000), far(8000), windowMs = WaveDetector.SLOW_MS))
+
+    @Test fun `slow setting still has a limit`() =
+        assertEquals(0, wakes(far(10), near(5000), far(8001), windowMs = WaveDetector.SLOW_MS))
+
+    @Test fun `slow setting still ignores settle time and pockets`() {
+        assertEquals(0, wakes(far(10), near(1900), far(4200), windowMs = WaveDetector.SLOW_MS))
+        assertEquals(0, wakes(near(10), far(60000), windowMs = WaveDetector.SLOW_MS))
+    }
+
+    @Test fun `window changes with the next screen off`() {
+        val detector = WaveDetector()
+        fun slowWave(start: Long): Boolean {
+            detector.onProximityChanged(false, start)
+            detector.onProximityChanged(true, start + 5000)
+            return detector.onProximityChanged(false, start + 7000)
+        }
+        detector.onScreenOff(0, WaveDetector.QUICK_MS)
+        assertEquals(false, slowWave(0))
+        detector.onScreenOff(10_000, WaveDetector.SLOW_MS)
+        assertEquals(true, slowWave(10_000))
+    }
 
     @Test fun `wave during settle time is ignored`() =
         assertEquals(0, wakes(far(10), near(500), far(900)))

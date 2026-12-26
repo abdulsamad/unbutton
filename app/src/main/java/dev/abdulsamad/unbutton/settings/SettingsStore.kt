@@ -18,6 +18,10 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean("wave_enabled", false)
         set(value) = prefs.edit().putBoolean("wave_enabled", value).apply()
 
+    var slowWaves: Boolean
+        get() = prefs.getBoolean("slow_waves", false)
+        set(value) = prefs.edit().putBoolean("slow_waves", value).apply()
+
     var handleEnabled: Boolean
         get() = prefs.getBoolean("handle_enabled", true)
         set(value) = prefs.edit().putBoolean("handle_enabled", value).apply()

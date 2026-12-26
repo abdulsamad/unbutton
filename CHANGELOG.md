@@ -11,7 +11,7 @@ from its section below.
 
 - Floating handle and panel with volume, lock, power menu, flashlight and screenshot.
 - Lock from a quick settings tile or an app shortcut.
-- Wave to wake.
+- Wave to wake, with a setting for slower waves.
 - Low-battery alerts at 20, 10 and 5 percent.
 - Guided setup that asks which buttons are broken and explains each permission.
 - Status screen that shows what is off, with a Fix button for each problem.

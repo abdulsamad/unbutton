@@ -83,7 +83,9 @@ class WakeSensorService : Service(), SensorEventListener {
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
 
     private fun startListening() {
-        detector.onScreenOff(SystemClock.elapsedRealtime())
+        // Read each time, so a changed setting applies the next time the screen turns off.
+        val window = if (SettingsStore(this).slowWaves) WaveDetector.SLOW_MS else WaveDetector.QUICK_MS
+        detector.onScreenOff(SystemClock.elapsedRealtime(), window)
         val registered = proximity?.let {
             sensors.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL)
         } ?: false

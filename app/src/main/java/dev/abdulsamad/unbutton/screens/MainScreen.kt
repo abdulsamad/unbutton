@@ -85,6 +85,9 @@ fun MainScreen(
                 settings.waveEnabled = it
                 onWaveChange()
             }
+            Setting(R.string.slow_waves, settings.slowWaves, enabled = wave && waveSupported, note = R.string.slow_waves_note) {
+                settings.slowWaves = it
+            }
             if (!waveSupported) Text(stringResource(R.string.wave_unsupported))
             Setting(R.string.power_button_broken, settings.powerButtonBroken) { settings.powerButtonBroken = it; onOverlayChange() }
             Setting(R.string.loud_alert, settings.loudCriticalAlert) { settings.loudCriticalAlert = it }
@@ -153,7 +156,13 @@ private fun Status(@StringRes title: Int, @StringRes problem: Int, ok: Boolean, 
 }
 
 @Composable
-private fun Setting(@StringRes label: Int, initial: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
+private fun Setting(
+    @StringRes label: Int,
+    initial: Boolean,
+    enabled: Boolean = true,
+    @StringRes note: Int? = null,
+    onChange: (Boolean) -> Unit,
+) {
     var on by remember { mutableStateOf(initial) }
     Row(
         Modifier
@@ -166,7 +175,16 @@ private fun Setting(@StringRes label: Int, initial: Boolean, enabled: Boolean = 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(stringResource(label), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(label), style = MaterialTheme.typography.titleMedium)
+            if (note != null) {
+                Text(
+                    stringResource(note),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
         Switch(on, onCheckedChange = null, enabled = enabled)
     }
 }

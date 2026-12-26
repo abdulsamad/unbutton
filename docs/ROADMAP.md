@@ -51,8 +51,8 @@ under "Open decisions".
 ## Stage 3: wake
 
 - [x] Wave to wake, including after 12 minutes locked
-- [ ] Sensitivity setting for slower waves. The limit is 1.5 seconds now, and real
-  waves of 1.6 and 2.3 seconds were missed
+- [x] Sensitivity setting for slower waves: 1.5 seconds, or 3 with "Allow slower
+  waves". The pocket test in stage 6 should be done with it on
 - [ ] Optional pick up or shake, off by default, hidden without the right sensor
 - [ ] "Test wake" screen. The log on the main screen stands in for it now
 

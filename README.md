@@ -59,7 +59,8 @@ ads or accounts.
 - It cannot bypass a PIN, pattern or password.
 - Wave to wake needs a proximity sensor that works while the phone sleeps. The
   option is disabled on phones without one.
-- Slow waves are ignored. Cover and uncover the sensor within 1.5 seconds.
+- Slow waves are ignored. Cover and uncover the sensor within 1.5 seconds, or
+  turn on "Allow slower waves" for 3 seconds.
 - The handle stays above the keyboard and can cover its edge. Drag it away if it
   is in the way.
 

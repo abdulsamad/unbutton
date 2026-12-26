@@ -6,6 +6,8 @@
     <string name="status_on">Accessibility access is on.</string>
     <string name="open_accessibility">Open accessibility settings</string>
     <string name="wave_to_wake">Wave to wake</string>
+    <string name="slow_waves">Allow slower waves</string>
+    <string name="slow_waves_note">A wave can take 3 seconds instead of 1.5. The phone may wake by accident more often.</string>
     <string name="wave_unsupported">This phone has no suitable proximity sensor.</string>
     <string name="clear_log">Clear log</string>
     <string name="log_empty">No wake events yet.</string>

@@ -101,7 +101,8 @@ sliders would refresh only when the panel opens or is used.
 
 ## Behavior rules
 
-- Wave: uncovered to covered and back within 1500 ms. It must end uncovered, so
+- Wave: uncovered to covered and back within 1500 ms, or 3000 ms with "Allow slower
+  waves", which is off by default. It must end uncovered, so
   going into or coming out of a pocket does not count.
 - Ignore gestures for 2 seconds after the screen turns off, and while the sensor
   stays covered.
@@ -160,6 +161,11 @@ Sensor wakeups, screen off, unplugged, wireless adb on, about 50 seconds each:
 So the wakeups come from the phone's own software, not from Unbutton. System UI
 holds a wake-up accelerometer all the time and is the likely source, which is not
 proven. Short single runs, so overnight battery use still has to be measured.
+
+With "Allow slower waves" on, short locks: 12 covers in 7 locks. All 6 that met the
+rules turned the screen on, about 0.5 seconds after the hand left. Two of them, 1.6 and
+2.4 seconds long, needed the slower setting. The other 6 were ignored as designed: 4
+began within 2 seconds of the screen turning off, and 2 lasted 3.4 and 3.5 seconds.
 
 Still to test: a wave from deep sleep (this phone may never enter it), 9 of 10
 tries after 10 minutes, a pocket, and a restart.
