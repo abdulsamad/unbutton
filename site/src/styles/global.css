@@ -843,6 +843,13 @@ pre {
 }
 
 @media (min-width: 56rem) {
+  .hero {
+    display: grid;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
   .hero-grid {
     grid-template-columns: 1fr 28rem;
     align-items: center;
