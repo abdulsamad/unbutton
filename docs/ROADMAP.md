@@ -143,8 +143,7 @@ and panel stay plain Views, so Compose loads only when the app is opened.
 - [x] `v0.1.0` tag and release
 - [x] Social preview image set in the GitHub repo settings
 - [x] Landing page built in `site/`
-- [ ] Landing page live at https://unbutton.abdulsamad.dev. The owner creates the
-  Cloudflare Pages project, then sets the address as the GitHub repo's website
+- [x] Landing page live at https://unbutton.abdulsamad.dev
 
 ## To evaluate after the pocket and overnight tests
 
