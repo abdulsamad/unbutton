@@ -225,6 +225,23 @@ screen and panel fit at font scale 1.3, and the test wake screen in landscape.
 The test phone has no lock screen set. So waking and locking are not yet tested with a
 swipe, PIN or pattern lock screen, and neither is "Hide on lock screen".
 
+## More phone checks (2026-12-27, Android 13 test phone, debug build)
+
+Passed:
+
+- Setup and the rescue guide fit at font scale 1.3.
+- The main screen and rescue guide fit in landscape.
+- With gesture navigation on, the handle opens the panel and the panel clears the
+  gesture bar. Swiping back from the edge next to the handle was not tried.
+- At a faked 5 percent with the loud alert off, the normal battery alert was posted and
+  no alarm sound played.
+
+One night with wave to wake and slower waves on: the sensor stayed covered for 17.5
+hours with no accidental wake. This is not a pocket test, because nothing moved over the
+sensor. The battery went from 96 to 82 percent in 18 hours. There is no night with wave
+to wake off to compare with. The phone spent about 13 seconds of that time in deep sleep,
+which matches the earlier result that its own software keeps it awake.
+
 ## Not verified yet
 
 - Background activity start and foreground service start exemptions for an

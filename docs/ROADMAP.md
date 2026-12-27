@@ -48,7 +48,8 @@ under "Open decisions".
   none set (phone)
 - [ ] Slider follows a real call, ringtone and alarm (phone)
 - [x] Largest font size
-- [ ] TalkBack, gesture navigation, open keyboard (phone)
+- [x] Gesture navigation
+- [ ] TalkBack, open keyboard (phone)
 
 ## Stage 3: wake
 
@@ -78,7 +79,7 @@ under "Open decisions".
   "Your power button may not turn this phone back on. Choose Restart, not Power
   off."
 - [x] Alerts shown on a phone, with the alarm sound playing at 5 percent
-- [ ] The 5 percent alert with the loud setting off (phone)
+- [x] The 5 percent alert with the loud setting off
 
 ## Stage 5: setup and help
 
