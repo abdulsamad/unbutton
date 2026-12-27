@@ -88,7 +88,7 @@ body:
     attributes:
       label: Screen lock
       options:
-        - None
+        - No screen lock
         - Swipe
         - PIN, pattern or password
         - Not sure
