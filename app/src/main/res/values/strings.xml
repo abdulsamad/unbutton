@@ -53,7 +53,7 @@
     <string name="status_fix">Fix</string>
     <string name="status_fix_label">Fix %1$s</string>
     <string name="status_accessibility">Accessibility access</string>
-    <string name="status_accessibility_off">Off. The controls, lock and battery alerts need it.</string>
+    <string name="status_accessibility_off">Off. The controls, lock and battery alerts need it. If this keeps happening, turn off the Unbutton shortcut in accessibility settings.</string>
     <string name="status_notifications">Notifications</string>
     <string name="status_notifications_off">Off. You will not see battery alerts.</string>
     <string name="status_battery">Unrestricted battery use</string>
@@ -91,7 +91,7 @@
     <string name="setup_access_title">Allow accessibility access</string>
     <string name="setup_access_text">Android only lets an app show controls over other apps, lock the screen and open the power menu if you turn on accessibility access for it.</string>
     <string name="setup_access_privacy">Unbutton does not read your screen. It uses the internet only for its own updates from GitHub, and sends nothing about you or your phone. You can turn off update checks in settings.</string>
-    <string name="setup_access_steps">On the next screen, find Unbutton in the list of apps, turn it on, then come back here.</string>
+    <string name="setup_access_steps">On the next screen, find Unbutton in the list of apps, turn it on, then come back here.\n\nLeave the Unbutton shortcut off. Android adds a button for it, and tapping that button turns Unbutton off.</string>
     <string name="setup_restricted_title">Android says \"Restricted setting\"?</string>
     <string name="setup_restricted_steps">This can happen when an app was not installed from a store.\n\n1. Try to turn on Unbutton once, then close the message.\n2. Open app info with the button below.\n3. Tap the three dots at the top and choose Allow restricted settings.\n4. Come back and turn on Unbutton again.</string>
     <string name="setup_open_app_info">Open app info</string>

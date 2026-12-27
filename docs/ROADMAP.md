@@ -28,7 +28,11 @@ under "Open decisions".
 
 ## Open decisions
 
-None right now.
+- [ ] **Google Play:** Play Protect blocks installs from browsers and file managers in some
+  countries, so less technical users may need it. It needs a developer account, an
+  accessibility declaration, and a build without the in-app updater
+- [ ] **Play Protect appeal** for the GitHub version, filed by the owner
+- [ ] **Developer verification**, which Google plans to require outside Google Play too
 
 ## Stage 1: service and lock
 
@@ -91,7 +95,8 @@ and panel stay plain Views, so Compose loads only when the app is opened.
 - [x] Compose theme that reads its colors from `res/values/colors.xml`
 - [x] Shrink the release build with R8. The APK is 1.8 MB with the setup screens,
   and was 0.3 MB before any Compose screen
-- [ ] Record memory use before and after Compose, and test the shrunk build (phone)
+- [x] Test the shrunk build on a phone
+- [ ] Record memory use before and after opening a Compose screen (phone)
 - [x] Ask which buttons are broken: power, volume up, volume down. Turn on only
   what is needed
 - [ ] Explain in plain words why accessibility access is needed and that the app
@@ -146,4 +151,4 @@ and panel stay plain Views, so Compose loads only when the app is opened.
 ## Later, not in version 1
 
 Pick up or shake to wake, restart through Shizuku, headset-button wake, scheduled lock and wake, per-app
-volume, Back/Home/Recents buttons, Play Store release.
+volume, Back/Home/Recents buttons.

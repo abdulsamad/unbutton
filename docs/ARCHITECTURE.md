@@ -289,8 +289,22 @@ Three other wakes, after covers of 0.5, 1.3 and 1.9 seconds, were followed by th
 timing out unused. They may be a hand passing over a phone on a desk, which looks the same
 as a wave. The cause is not known.
 
+## Release build results (2026-12-27, Android 13 test phone, 0.1.0 draft)
+
+Installing from the Files app was refused by Google Play Protect. Its log shows a REJECT, and
+its own message window failed to open, so Android only said that the app was not installed.
+This fits Google's documented block of apps with accessibility access from browsers,
+messaging apps and file managers in select markets. Installing over adb worked.
+
+The shrunk build passed setup, the panel, lock, wave to wake with a PIN set, and Check now,
+with no crashes. It used about 61 MB (PSS) shortly after the app was open.
+
+Android's accessibility shortcut turns the whole service off with one tap. Unbutton cannot
+hide it, so setup and the status list warn about it.
+
 ## Not verified yet
 
+- Whether Play Protect also blocks updates installed by Unbutton itself.
 - A finished self-update on a phone, a download from a real release, and whether
   accessibility access stays on afterwards.
 - Background activity start and foreground service start exemptions for an
@@ -298,7 +312,7 @@ as a wave. The cause is not known.
 - Android 15+ limits on starting foreground services at boot, for `specialUse`.
 - Whether apps can use the pick gesture sensor.
 - Whether ring and notification volumes are linked on this phone.
-- How much memory the Compose screens use, and the shrunk release build on a phone.
+- How much of the memory use comes from the Compose screens.
 
 ## Sources
 

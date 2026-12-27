@@ -107,7 +107,7 @@ fi
 BODY="$NOTES
 
 ---
-**Install:** download \`unbutton.apk\` and open it on your phone, then turn on Unbutton in accessibility settings.
+**Install:** download \`unbutton.apk\` and open it on your phone, then turn on Unbutton in accessibility settings. If the install is blocked, see [Install](https://github.com/abdulsamad/unbutton#install).
 
 **SHA-256** of \`unbutton.apk\`: \`$SHA\`
 **Signing certificate SHA-256:** \`$EXPECTED_CERT_SHA256\`"

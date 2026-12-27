@@ -21,8 +21,8 @@
 Old phones often outlive their buttons. Unbutton puts the power and volume
 buttons on the screen, and lets you wave at the phone to wake it.
 
-> **Status: early development.** The features below work on one test phone. There
-> is no release to download yet, so you have to build it yourself.
+> **Status: early version.** The features below work on one test phone. See
+> [what has been tested](#tested-on) before you rely on it.
 
 ## Features
 
@@ -43,6 +43,23 @@ buttons on the screen, and lets you wave at the phone to wake it.
 - **Rescue guide.** What to try if your phone turns off and the power button is dead.
 
 What is left before the first release: [roadmap](docs/ROADMAP.md).
+
+## Install
+
+1. On your phone, download `unbutton.apk` from the
+   [latest release](https://github.com/abdulsamad/unbutton/releases/latest) and open it.
+2. Open Unbutton and follow the setup.
+3. When you turn on accessibility access, leave the **Unbutton shortcut** off. Android adds
+   a button for it, and tapping that button turns Unbutton off.
+
+**If the app is not installed:** in some countries, Google Play Protect blocks apps that
+use accessibility access when they come from a browser, messaging app or file manager.
+Scam apps often abuse that access, so please leave Play Protect on. You can install from a
+computer with [adb](https://developer.android.com/tools/adb) instead:
+
+```sh
+adb install unbutton.apk
+```
 
 ## Permissions
 
@@ -88,7 +105,11 @@ Updates leave no files behind.
 
 | Phone | Lock, panel and volume | Wave to wake |
 |---|---|---|
-| Low-RAM phone, Android 13 | Works | Works, including after 12 minutes locked. Not yet proven from deep sleep, in a pocket or overnight |
+| Low-RAM phone, Android 13 | Works, including with a PIN and after a restart | Works, including with a PIN and before the first unlock after a restart |
+
+Not tested yet: other Android versions, waking from deep sleep, accidental wakes in a
+pocket, battery use overnight, TalkBack, and volume during calls and alarms. A hand passing
+close over the phone can also wake it.
 
 ## Build
 
