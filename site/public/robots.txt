@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://unbutton.abdulsamad.dev/sitemap.xml

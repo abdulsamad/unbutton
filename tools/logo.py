@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the logo files in docs/images from the Android icon.
+"""Builds the logo files in docs/images and site/public from the Android icon.
 
 Shape comes from ic_launcher_foreground.xml and colors from colors.xml, so edit
 those and run `python3 tools/logo.py` again. SVGs need only Python. PNGs also
@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "app/src/main/res"
 OUT = ROOT / "docs/images"
+SITE = ROOT / "site/public"
 ANDROID = "{http://schemas.android.com/apk/res/android}"
 MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
@@ -89,6 +90,7 @@ def main():
     files["logo-white.svg"] = svg(MARK_VIEW, artwork("ic_launcher_monochrome.xml", {"*": "#FFFFFF"}))
     for name, content in files.items():
         (OUT / name).write_text(content)
+    (SITE / "favicon.svg").write_text(files["logo-squircle.svg"])
 
     chrome = os.environ.get("CHROME") or shutil.which("google-chrome") or shutil.which("chromium") or MAC_CHROME
     if not Path(chrome).exists():
@@ -102,6 +104,9 @@ def main():
         f'{svg(MARK_VIEW, art, 380)}<div><div style="font-size:112px;font-weight:800;letter-spacing:-.03em">'
         'Unbutton</div><div style="font-size:38px;font-weight:500">Volume &amp; lock controls for<br>phones with '
         'broken buttons</div></div></div>', "social-preview.png", 1280, 640)
+    # iOS rounds the corners itself.
+    png(chrome, svg(ICON_VIEW, icons["full"], 180), SITE / "apple-touch-icon.png", 180, 180)
+    shutil.copyfile(OUT / "social-preview.png", SITE / "og.png")
 
 
 if __name__ == "__main__":

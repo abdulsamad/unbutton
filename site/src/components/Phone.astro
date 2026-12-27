@@ -1,0 +1,195 @@
+---
+// The logo at life size: a phone whose side button has come off, running a copy of the app's
+// panel. Layout and wording follow overlay_panel.xml and strings.xml.
+import Icon from './Icon.astro';
+
+const others = [
+  { id: 'ring', name: 'Ring', value: 80 },
+  { id: 'notifications', name: 'Notifications', value: 60 },
+  { id: 'alarm', name: 'Alarm', value: 100 },
+  { id: 'call', name: 'Call', value: 70 },
+];
+---
+
+<div class="phone" data-phone>
+  <div class="beam" aria-hidden="true"></div>
+  <div class="phone-body">
+    <div class="screen">
+      <button class="handle" type="button" data-handle aria-expanded="true" aria-controls="panel">
+        <span class="visually-hidden">Unbutton controls</span>
+      </button>
+
+      <div class="panel" id="panel" role="group" aria-label="Demo of the Unbutton panel">
+        <div class="panel-row">
+          <button class="key" type="button" data-mute aria-pressed="false" aria-label="Mute">
+            <Icon name="volume" class="when-on" />
+            <Icon name="volumeOff" class="when-off" />
+          </button>
+          <label class="panel-title" for="media">Media</label>
+          <button
+            class="key"
+            type="button"
+            data-expand
+            aria-expanded="false"
+            aria-controls="streams"
+            aria-label="Show all volumes"
+          >
+            <Icon name="expand" />
+          </button>
+        </div>
+
+        <div class="panel-row panel-volume">
+          <button class="key" type="button" data-step="-10" aria-label="Volume down">
+            <Icon name="remove" />
+          </button>
+          <input class="slider" id="media" type="range" min="0" max="100" value="40" />
+          <button class="key" type="button" data-step="10" aria-label="Volume up">
+            <Icon name="add" />
+          </button>
+        </div>
+
+        <div class="streams" id="streams" hidden>
+          {
+            others.map(({ id, name, value }) => (
+              <div class="stream">
+                <label for={id}>{name}</label>
+                <input class="slider slider-thin" id={id} type="range" min="0" max="100" value={value} />
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="panel-actions">
+          <button class="action" type="button" data-lock>
+            <span class="key"><Icon name="lock" /></span>Lock
+          </button>
+          <button class="action" type="button" data-power aria-expanded="false" aria-controls="warning">
+            <span class="key"><Icon name="power" /></span>Power menu
+          </button>
+          <button class="action" type="button" data-flashlight aria-pressed="false">
+            <span class="key"><Icon name="flashlight" /></span>Flashlight
+          </button>
+          <button class="action" type="button" data-screenshot>
+            <span class="key"><Icon name="screenshot" /></span>Screenshot
+          </button>
+        </div>
+
+        <p class="warning" id="warning" hidden>
+          Your power button may not turn this phone back on. Choose Restart, not Power off.
+        </p>
+      </div>
+
+      <div class="flash" data-flash aria-hidden="true"></div>
+
+      <button class="asleep" type="button" data-asleep hidden>
+        <span class="wave-zone" data-wave></span>
+        <span>Locked. Wave over the top of the phone to wake it, or tap.</span>
+      </button>
+    </div>
+  </div>
+  <svg class="loose-button" viewBox="60 32 24 38" aria-hidden="true">
+    <path class="sparks" d="M65.5,42 L67,37.5 M66,57 L70,59.5 M64.5,62.5 L67.5,66.5"></path>
+    <g transform="rotate(18 74 45)">
+      <rect class="pill" x="70" y="36" width="8.5" height="18" rx="4.25"></rect>
+    </g>
+  </svg>
+  <p class="visually-hidden" role="status" data-status></p>
+</div>
+
+<script>
+  const phone = document.querySelector<HTMLElement>('[data-phone]')!;
+  const get = <T extends HTMLElement = HTMLButtonElement>(selector: string) =>
+    phone.querySelector<T>(selector)!;
+
+  const media = get<HTMLInputElement>('#media');
+  const mute = get('[data-mute]');
+  const lock = get('[data-lock]');
+  const asleep = get('[data-asleep]');
+  const panel = get<HTMLElement>('#panel');
+  const status = get<HTMLElement>('[data-status]');
+
+  const flip = (button: HTMLElement, attribute: 'aria-expanded' | 'aria-pressed') => {
+    const on = button.getAttribute(attribute) !== 'true';
+    button.setAttribute(attribute, String(on));
+    return on;
+  };
+
+  // Volume. Muting keeps the level to go back to.
+  let levelBeforeMute = 40;
+  const show = (slider: HTMLInputElement) => {
+    slider.style.setProperty('--level', String(slider.valueAsNumber / 100));
+    if (slider !== media) return;
+    const muted = media.valueAsNumber === 0;
+    if (!muted) levelBeforeMute = media.valueAsNumber;
+    mute.setAttribute('aria-pressed', String(muted));
+  };
+  const setMedia = (value: number) => {
+    media.valueAsNumber = value;
+    show(media);
+  };
+  for (const slider of phone.querySelectorAll<HTMLInputElement>('.slider')) {
+    slider.addEventListener('input', () => show(slider));
+    show(slider);
+  }
+  for (const step of phone.querySelectorAll<HTMLElement>('[data-step]')) {
+    step.addEventListener('click', () => setMedia(media.valueAsNumber + Number(step.dataset.step)));
+  }
+  mute.addEventListener('click', () => setMedia(media.valueAsNumber === 0 ? levelBeforeMute : 0));
+
+  const expand = get('[data-expand]');
+  expand.addEventListener('click', () => {
+    const open = flip(expand, 'aria-expanded');
+    expand.setAttribute('aria-label', open ? 'Show one volume' : 'Show all volumes');
+    get<HTMLElement>('#streams').hidden = !open;
+  });
+
+  const handle = get('[data-handle]');
+  handle.addEventListener('click', () => {
+    panel.hidden = !flip(handle, 'aria-expanded');
+  });
+
+  const power = get('[data-power]');
+  const warning = get<HTMLElement>('#warning');
+  power.addEventListener('click', () => {
+    warning.hidden = !flip(power, 'aria-expanded');
+    warning.scrollIntoView({ block: 'nearest' });
+  });
+
+  const flashlight = get('[data-flashlight]');
+  flashlight.addEventListener('click', () => {
+    phone.classList.toggle('lit', flip(flashlight, 'aria-pressed'));
+  });
+
+  get('[data-screenshot]').addEventListener('click', () => {
+    get<HTMLElement>('[data-flash]').animate({ opacity: [0.8, 0] }, { duration: 400, easing: 'ease-out' });
+    status.textContent = '';
+    requestAnimationFrame(() => (status.textContent = 'Screenshot taken'));
+  });
+
+  // Lock, then wake with a wave: over the top of the phone and away again within 1.5 seconds,
+  // the same limit as the app. A tap or a key press also works.
+  let waveStarted = -Infinity;
+  lock.addEventListener('click', () => {
+    waveStarted = -Infinity;
+    asleep.hidden = false;
+    panel.inert = true;
+    handle.inert = true;
+    asleep.focus({ preventScroll: true });
+  });
+  const wake = () => {
+    if (asleep.hidden) return;
+    // Read this first: a mouse wave leaves focus here, and hiding the button would drop it.
+    const hadFocus = document.activeElement === asleep;
+    panel.inert = false;
+    handle.inert = false;
+    asleep.hidden = true;
+    if (hadFocus) lock.focus({ preventScroll: true });
+    status.textContent = 'Awake';
+  };
+  asleep.addEventListener('click', wake);
+  const wave = get<HTMLElement>('[data-wave]');
+  wave.addEventListener('pointerenter', (event) => (waveStarted = event.timeStamp));
+  wave.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse' && event.timeStamp - waveStarted <= 1500) wake();
+  });
+</script>

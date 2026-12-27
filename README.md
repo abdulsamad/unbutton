@@ -6,7 +6,8 @@
 
 <p align="center">
   Volume and lock controls for Android phones with broken buttons.<br>
-  No root, no ads, no tracking.
+  No root, no ads, no tracking.<br>
+  <a href="https://unbutton.abdulsamad.dev">unbutton.abdulsamad.dev</a>
 </p>
 
 <p align="center">
@@ -140,7 +141,8 @@ Run the tests and lint with:
 | Logo shape | `ic_launcher_foreground.xml` and `ic_launcher_monochrome.xml` in `app/src/main/res/drawable/` |
 
 After changing the logo or its colors, run `python3 tools/logo.py` to rebuild the
-files in `docs/images`.
+files in `docs/images` and `site/public`. The website has its own copy of the colors in
+`site/src/styles/global.css`.
 
 <details>
 <summary>Logo files</summary>

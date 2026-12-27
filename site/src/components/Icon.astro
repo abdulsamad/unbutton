@@ -1,0 +1,43 @@
+---
+// The app's own icons, copied from app/src/main/res/drawable/ic_*.xml.
+const speaker = 'M4,9.5 H7.5 L12,5.5 V18.5 L7.5,14.5 H4 Z';
+const icons = {
+  lock: { fill: 'M6,11 h12 v9 h-12 z', stroke: 'M8,11 V8 a4,4 0 0 1 8,0 V11' },
+  power: { stroke: 'M12,3.5 V11.5 M7,6.6 A7.5,7.5 0 1 0 17,6.6' },
+  flashlight: {
+    stroke: 'M7,3.5 H17 V7 L14.5,10.5 V20.5 H9.5 V10.5 L7,7 Z M7,7 H17 M12,13 V15',
+  },
+  screenshot: {
+    stroke:
+      'M4,8 V5.5 A1.5,1.5 0 0 1 5.5,4 H8 M16,4 H18.5 A1.5,1.5 0 0 1 20,5.5 V8 M20,16 V18.5 A1.5,1.5 0 0 1 18.5,20 H16 M8,20 H5.5 A1.5,1.5 0 0 1 4,18.5 V16 M12,9 V15 M9,12 H15',
+  },
+  volume: {
+    fill: speaker,
+    stroke: 'M15.5,9 A4.2,4.2 0 0 1 15.5,15 M18,6.5 A7.8,7.8 0 0 1 18,17.5',
+  },
+  volumeOff: { fill: speaker, stroke: 'M16,9.5 L21,14.5 M21,9.5 L16,14.5' },
+  add: { stroke: 'M12,5.5 V18.5 M5.5,12 H18.5' },
+  remove: { stroke: 'M5.5,12 H18.5' },
+  expand: { stroke: 'M6.5,9.5 L12,15 L17.5,9.5' },
+};
+
+interface Props {
+  name: keyof typeof icons;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const icon: { fill?: string; stroke: string } = icons[name];
+---
+
+<svg class:list={['icon', className]} viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+  {icon.fill && <path d={icon.fill} fill="currentColor" />}
+  <path
+    d={icon.stroke}
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

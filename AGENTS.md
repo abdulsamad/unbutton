@@ -63,6 +63,25 @@ build, and needs the app open and allowed to install apps):
 
     adb shell am broadcast -n dev.abdulsamad.unbutton/.update.DebugUpdateReceiver
 
+## Website
+
+`site/` is the Astro landing page for https://unbutton.abdulsamad.dev. It is separate
+from the Gradle build, and Astro is its only dependency.
+
+    cd site && pnpm install
+    pnpm dev
+    pnpm build && pnpm preview    # the CSP applies only here, not in dev
+
+- Cloudflare Pages deploys it from `main` when a commit touches `site/`: root directory
+  `site`, build command `pnpm run build`, output `dist`. Node and pnpm versions are set
+  there too, so the owner must update them if `site/.node-version` or `packageManager`
+  changes.
+- It makes no requests to other sites: no analytics, third-party scripts or remote fonts.
+  The CSP blocks inline `style` attributes.
+- `site/src/components/Phone.astro` is a demo of the panel. Update it, and the page text,
+  when the panel, permissions, limits or tested phones in `README.md` change.
+- `tools/logo.py` writes the favicon, touch icon and `og.png` in `site/public/`.
+
 ## Invariants
 
 - Overlay, tile, shortcut and app screens all go through `DeviceActions`.
@@ -87,7 +106,8 @@ build, and needs the app open and allowed to install apps):
 - Code that can run before first unlock reads only device-protected storage.
 - No Compose in `overlay/`, `service/`, `ui/` or `wake/`.
 - Colors are defined only in `res/values/colors.xml`, by role. No color values in
-  layouts, drawables or Kotlin. Icons drawn in white are tinted in code.
+  layouts, drawables or Kotlin. Icons drawn in white are tinted in code. The website
+  copies the brand and panel colors in `site/src/styles/global.css`, so change both.
 - Animation durations and easing come from `ui/Motion.kt`.
 - `WaveDetector`, `BatteryAlertPolicy`, `UpdatePolicy`, `StreamSelector` and `HandleSnap` stay
   free of Android framework types and take time as a parameter, so they run as

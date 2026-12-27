@@ -1,0 +1,316 @@
+---
+import Base from '../layouts/Base.astro';
+import Phone from '../components/Phone.astro';
+
+const repo = 'https://github.com/abdulsamad/unbutton';
+const apkUrl = `${repo}/releases/latest/download/unbutton.apk`;
+
+const title = 'Unbutton - use an Android phone with broken buttons';
+const description =
+  'Free, open-source Android app that puts the volume and power buttons on your screen, and wakes your phone with a wave. No ads, no tracking.';
+
+const replacements = [
+  {
+    broken: 'Volume up and down',
+    instead: 'A slider on the screen',
+    text: 'It controls the sound that matters right now. Open it up for all five: media, ring, notifications, alarm and call.',
+  },
+  {
+    broken: 'Power, to lock',
+    instead: 'Tap Lock',
+    text: 'In the panel, in quick settings, or from an app shortcut.',
+  },
+  {
+    broken: 'Power, to wake',
+    instead: 'Wave at the phone',
+    text: 'Pass a hand over the top of the screen to turn it on. Needs a proximity sensor that works while the phone sleeps.',
+  },
+  {
+    broken: 'Holding power',
+    instead: 'Tap Power menu',
+    text: "Opens Android's own menu. If your power button is broken, Unbutton first reminds you to choose Restart, not Power off.",
+  },
+  {
+    broken: 'Power and volume down together',
+    instead: 'Tap Screenshot',
+    text: 'One tap. There is a flashlight button next to it.',
+  },
+];
+
+const rescue = [
+  {
+    title: 'Keep it charged',
+    text: 'Unbutton warns you at 20, 10 and 5 percent. The last one is loud, and you can turn that off.',
+  },
+  {
+    title: 'Choose Restart, not Power off',
+    text: 'A restart brings the phone back without the button.',
+  },
+  {
+    title: 'Set a power-on time',
+    text: 'Some phones can turn themselves on at a set time each day. Search your settings for "scheduled power" now, because you cannot do it while the phone is off.',
+  },
+  {
+    title: 'Already off? Plug in a charger',
+    text: 'Some phones turn on when plugged in. If the battery is empty, give it a few minutes. Do not turn your phone off just to test this.',
+  },
+  {
+    title: 'Nothing works? Get the button repaired',
+    text: 'A repair shop can check the power button.',
+  },
+];
+
+const permissions = [
+  {
+    name: 'Accessibility service',
+    why: 'Shows the handle, locks the screen, opens the power menu and takes screenshots.',
+  },
+  {
+    name: 'Foreground service',
+    why: 'Listens for a wave while the screen is off. Runs only when wave to wake is on.',
+  },
+  {
+    name: 'Keep awake',
+    why: 'Held for up to 25 seconds while you test wave to wake, so the screen can come back on.',
+  },
+  {
+    name: 'Notifications',
+    why: 'Low-battery alerts, and showing that wave to wake is running.',
+  },
+  {
+    name: 'Internet',
+    why: "Only for Unbutton's own updates from GitHub. You can turn off the weekly check.",
+  },
+  {
+    name: 'Do Not Disturb access (optional)',
+    why: 'Only for changing ring volume while Do Not Disturb blocks it.',
+  },
+  {
+    name: 'Install apps (optional)',
+    why: "Only for installing Unbutton's own updates. Android asks you each time.",
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Unbutton',
+  description,
+  url: 'https://unbutton.abdulsamad.dev/',
+  downloadUrl: apkUrl,
+  operatingSystem: 'Android 9 or later',
+  applicationCategory: 'UtilitiesApplication',
+  license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+
+<Base title={title} description={description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">Unbutton</a>
+      <nav aria-label="Main">
+        <a href="#install">Install</a>
+        <a class="wide-only" href="#off">If it turns off</a>
+        <a class="wide-only" href="#privacy">Privacy</a>
+        <a href={repo}>GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1><span>Buttons broken?</span> <span>Keep the phone.</span></h1>
+          <p class="lead">
+            Unbutton puts the volume and power buttons on your screen, and wakes your phone when you
+            wave at it.
+          </p>
+          <a class="btn" href={apkUrl}>Download the APK</a>
+          <p class="hero-note">
+            Free and open source, for Android 9 or newer. This is an early version: see
+            <a href="#tested">what has been tested</a>.
+          </p>
+        </div>
+        <div class="hero-phone">
+          <Phone />
+          <p class="demo-note">This is a demo of the panel. Try it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>What to use instead</h2>
+        <table class="swap">
+          <thead>
+            <tr><th scope="col">If this is broken</th><th scope="col">Use this</th></tr>
+          </thead>
+          <tbody>
+            {
+              replacements.map(({ broken, instead, text }) => (
+                <tr>
+                  <th scope="row">{broken}</th>
+                  <td>
+                    <strong>{instead}</strong>
+                    <p>{text}</p>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="aside">
+          Everything opens from a slim handle on the screen edge. Drag it anywhere, flick it to the
+          other side, and change its size and opacity.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="install">
+      <div class="container split">
+        <h2>Install it</h2>
+        <div>
+          <ol class="steps">
+            <li>
+              <h3>Download and open the APK</h3>
+              <p>
+                On your phone, <a href={apkUrl}>download unbutton.apk</a> and open it. Android may
+                ask you to allow installs from your browser.
+              </p>
+            </li>
+            <li>
+              <h3>Say which buttons are broken</h3>
+              <p>Setup turns on only what you need.</p>
+            </li>
+            <li>
+              <h3>Turn on accessibility access</h3>
+              <p>
+                Android needs this before an app can show controls over other apps or lock the
+                screen. Leave the <strong>Unbutton shortcut</strong> off: tapping that button turns
+                Unbutton off.
+              </p>
+            </li>
+          </ol>
+
+          <details>
+            <summary>Android says "Restricted setting"</summary>
+            <p>This can happen when an app was not installed from a store.</p>
+            <ol>
+              <li>Try to turn on Unbutton once, then close the message.</li>
+              <li>Open the app info page for Unbutton.</li>
+              <li>Tap the three dots at the top and choose Allow restricted settings.</li>
+              <li>Go back and turn on Unbutton again.</li>
+            </ol>
+          </details>
+          <details>
+            <summary>The app is not installed, or Play Protect blocks it</summary>
+            <p>
+              In some countries, Google Play Protect blocks apps that use accessibility access when
+              they come from a browser, messaging app or file manager. Scam apps often abuse that
+              access, so please leave Play Protect on.
+            </p>
+            <p>
+              You can install from a computer with
+              <a href="https://developer.android.com/tools/adb">adb</a> instead:
+            </p>
+            <pre><code>adb install unbutton.apk</code></pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="off">
+      <div class="container split">
+        <div>
+          <h2>If your phone turns off</h2>
+          <p>
+            Unbutton works only while your phone is on. It cannot turn on a phone that is off, so
+            plan ahead if your power button is broken.
+          </p>
+        </div>
+        <dl class="rescue">
+          {
+            rescue.map(({ title, text }) => (
+              <div>
+                <dt>{title}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="container split">
+        <div>
+          <h2>It cannot read your screen</h2>
+          <p>
+            Unbutton does not ask Android for that access. There are no analytics, ads or accounts.
+          </p>
+          <p>
+            It goes online for one thing: its own updates. About once a week it asks GitHub for the
+            newest version number, and it downloads an update only when you tap Update. It sends
+            nothing about you or your phone. GitHub sees your IP address, as any website does.
+          </p>
+          <p><a href={repo}>Read the source code</a></p>
+        </div>
+        <div>
+          <h3>Why it needs each permission</h3>
+          <dl class="permissions">
+            {
+              permissions.map(({ name, why }) => (
+                <div>
+                  <dt>{name}</dt>
+                  <dd>{why}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="tested">
+      <div class="container split">
+        <h2>What has been tested</h2>
+        <div>
+          <p>
+            Lock, the panel, volume and wave to wake all work on one low-memory phone with Android
+            13, including with a PIN and after a restart.
+          </p>
+          <p>
+            Not tested yet: other Android versions, waking from deep sleep, accidental wakes in a
+            pocket, battery use overnight, TalkBack, and volume during calls and alarms.
+          </p>
+          <h3>What it cannot do</h3>
+          <ul>
+            <li>Restart or power off the phone itself. It opens the system menu, where you choose.</li>
+            <li>Get past a PIN, pattern or password.</li>
+            <li>Tell your hand from anything else that passes close over the phone.</li>
+          </ul>
+          <p>
+            Does it work on your phone, or not?
+            <a href={`${repo}/issues/new/choose`}>Tell us on GitHub</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a class="btn" href={apkUrl}>Download the APK</a>
+      <p>
+        Unbutton is free software under the <a href={`${repo}/blob/main/LICENSE`}>GPL-3.0</a>. See
+        the <a href={`${repo}/releases`}>release notes</a>.
+      </p>
+    </div>
+  </footer>
+</Base>
