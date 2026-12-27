@@ -87,6 +87,25 @@ seconds. Any screen-on cancels it. A partial wake lock keeps the timer running a
 held only during a test. An exact alarm is not used, because Android 13 requires a
 special permission for it, even with a listener.
 
+### Updates
+
+Many users will not look for updates themselves, so the app does (owner's decision,
+2026-12-27). This gave up the earlier rule of having no internet permission.
+
+- A daily job asks GitHub at most once a week. It has no network condition, because that
+  would need another permission. Without internet it tries again the next day.
+- The check reads one redirect from `releases/latest`, not the GitHub API, which limits
+  requests per IP address.
+- The User-Agent is replaced, because Android's default names the phone model.
+- The APK goes straight into a `PackageInstaller` session, so there is no file to delete.
+  Android removes its copy when an install ends. Sessions cut off by a crash or an empty
+  battery are removed when the app opens and by the daily job.
+- Android checks the signature and package name, so the app does not repeat that.
+
+Tradeoff: an accessibility app that can also install apps looks more suspicious to users
+and scanners. The browser would avoid that permission, but leaves a file behind that
+Unbutton cannot delete.
+
 ### Material 3 without the library
 
 The panel follows Material 3 color roles, slider, icon button and shape rules, but
@@ -242,8 +261,24 @@ sensor. The battery went from 96 to 82 percent in 18 hours. There is no night wi
 to wake off to compare with. The phone spent about 13 seconds of that time in deep sleep,
 which matches the earlier result that its own software keeps it awake.
 
+## Update results (2026-12-27, Android 13 test phone, debug build)
+
+Passed: the weekly job and Check now ask GitHub, which has no release yet. The update card,
+the permission page, the message after a failed download, and Android's confirmation.
+Cancelling leaves no install session, and one cut off by a stopped process is removed when
+the app opens. The longer setup text fits at font scale 1.3.
+
+After a cancelled update, the free space came back only when Android's own installer app
+closed, which Android does when it needs memory. Unbutton held no files open.
+
+Not finished: the install itself. Google Play Protect had not seen the app before and
+offered only to send it to Google for a scan or not to install it. It was not sent. Users
+may see the same question.
+
 ## Not verified yet
 
+- A finished self-update on a phone, a download from a real release, and whether
+  accessibility access stays on afterwards.
 - Background activity start and foreground service start exemptions for an
   enabled accessibility service, on Android 13 and newer.
 - Android 15+ limits on starting foreground services at boot, for `specialUse`.

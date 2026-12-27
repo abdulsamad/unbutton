@@ -62,6 +62,24 @@
     <string name="settings_title">Settings</string>
     <string name="test_title">Test</string>
 
+    <!-- Updates -->
+    <string name="updates_title">Updates</string>
+    <string name="update_channel">Unbutton updates</string>
+    <string name="update_checks">Check for updates</string>
+    <string name="update_checks_note">About once a week, Unbutton asks GitHub for the newest version. It sends nothing about you or your phone.</string>
+    <string name="update_version">You have version %1$s.</string>
+    <string name="update_check_now">Check now</string>
+    <string name="update_checking">Checking</string>
+    <string name="update_newest">You have the newest version, %1$s.</string>
+    <string name="update_check_failed">Could not check. Connect to the internet and try again.</string>
+    <string name="update_available">Update available</string>
+    <string name="update_notification">Tap to get Unbutton %1$s.</string>
+    <string name="update_ready">Unbutton %1$s is ready. Android asks you to confirm, and your settings stay.</string>
+    <string name="update_allow">To get Unbutton %1$s, Android first needs your permission. Tap Update, allow installs from Unbutton, then come back and tap Update again.</string>
+    <string name="update_install">Update</string>
+    <string name="update_downloading">Downloading</string>
+    <string name="update_failed">The update was not installed. Check your internet connection and free space, then try again.</string>
+
     <!-- Setup -->
     <string name="setup_progress">Step %1$d of %2$d</string>
     <string name="setup_continue">Continue</string>
@@ -72,7 +90,7 @@
     <string name="setup_power">Power button</string>
     <string name="setup_access_title">Allow accessibility access</string>
     <string name="setup_access_text">Android only lets an app show controls over other apps, lock the screen and open the power menu if you turn on accessibility access for it.</string>
-    <string name="setup_access_privacy">Unbutton does not read your screen, and it has no internet access.</string>
+    <string name="setup_access_privacy">Unbutton does not read your screen. It uses the internet only for its own updates from GitHub, and sends nothing about you or your phone. You can turn off update checks in settings.</string>
     <string name="setup_access_steps">On the next screen, find Unbutton in the list of apps, turn it on, then come back here.</string>
     <string name="setup_restricted_title">Android says \"Restricted setting\"?</string>
     <string name="setup_restricted_steps">This can happen when an app was not installed from a store.\n\n1. Try to turn on Unbutton once, then close the message.\n2. Open app info with the button below.\n3. Tap the three dots at the top and choose Allow restricted settings.\n4. Come back and turn on Unbutton again.</string>

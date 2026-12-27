@@ -49,6 +49,7 @@ Everything lives in `app/src/main/java/dev/abdulsamad/unbutton/`:
 | `volume/` | AudioManager access and stream selection |
 | `wake/` | Sensor foreground service, wave detection, wake activity |
 | `power/` | Low-battery alert rules |
+| `update/` | Weekly update check, download and install. The only internet code |
 | `settings/` | Settings in device-protected storage |
 | `screens/` | Compose app screens and theme, and `SystemAccess` for permission state |
 | `MainActivity.kt` | Hosts the main screen. Opens setup first |
@@ -57,6 +58,11 @@ To test waking without a hand (debug builds only):
 
     adb shell am broadcast -n dev.abdulsamad.unbutton/.wake.DebugWakeReceiver
 
+To test installing an update without a release (debug builds only, reinstalls the same
+build, and needs the app open and allowed to install apps):
+
+    adb shell am broadcast -n dev.abdulsamad.unbutton/.update.DebugUpdateReceiver
+
 ## Invariants
 
 - Overlay, tile, shortcut and app screens all go through `DeviceActions`.
@@ -64,7 +70,12 @@ To test waking without a hand (debug builds only):
   `canRetrieveWindowContent=false` and no event subscriptions.
 - Overlay window type is `TYPE_ACCESSIBILITY_OVERLAY`. Never request
   `SYSTEM_ALERT_WINDOW`.
-- No INTERNET permission, root, Device Admin, analytics, ads or accounts.
+- No root, Device Admin, analytics, ads or accounts.
+- The internet is only for Unbutton's own updates, and only `update/GitHubReleases.kt` may
+  open a connection. Send nothing about the user or phone, including in the User-Agent.
+  Any other use needs the owner's approval and new policy text in `README.md` and setup.
+- Install only Unbutton's own updates, only after the user taps Update, and never leave an
+  APK file behind.
 - Never bypass a PIN, pattern or password. Only request keyguard dismissal.
 - Never imply the app can restart, power off or turn on the phone itself.
 - Ask for optional access, such as Do Not Disturb, only when it is needed.
@@ -78,7 +89,7 @@ To test waking without a hand (debug builds only):
 - Colors are defined only in `res/values/colors.xml`, by role. No color values in
   layouts, drawables or Kotlin. Icons drawn in white are tinted in code.
 - Animation durations and easing come from `ui/Motion.kt`.
-- `WaveDetector`, `BatteryAlertPolicy`, `StreamSelector` and `HandleSnap` stay
+- `WaveDetector`, `BatteryAlertPolicy`, `UpdatePolicy`, `StreamSelector` and `HandleSnap` stay
   free of Android framework types and take time as a parameter, so they run as
   plain JVM unit tests.
 

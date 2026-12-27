@@ -6,7 +6,7 @@
 
 <p align="center">
   Volume and lock controls for Android phones with broken buttons.<br>
-  No root, no ads, no internet access.
+  No root, no ads, no tracking.
 </p>
 
 <p align="center">
@@ -39,6 +39,7 @@ buttons on the screen, and lets you wave at the phone to wake it.
   Restart instead of Power off.
 - **Guided setup and status.** Turns on only what you need, and shows what is not
   working with a button to fix it.
+- **Updates.** Tells you when a new version is out and installs it when you agree.
 - **Rescue guide.** What to try if your phone turns off and the power button is dead.
 
 What is left before the first release: [roadmap](docs/ROADMAP.md).
@@ -52,12 +53,23 @@ What is left before the first release: [roadmap](docs/ROADMAP.md).
 | Keep awake | Held for up to 25 seconds while you test wave to wake, so the screen can come back on |
 | Notifications | Low-battery alerts, and showing that wave to wake is running |
 | Do Not Disturb access | Optional. Only for changing ring volume while Do Not Disturb blocks it |
+| Internet | Only for Unbutton's own updates: finding the newest version on GitHub and downloading it |
+| Install apps | Optional. Only for installing Unbutton's own updates. Android asks you each time |
 
 ## Privacy
 
-Unbutton cannot read your screen: it does not request that access. It has no
-internet permission, so nothing can leave your phone. There are no analytics,
-ads or accounts.
+Unbutton cannot read your screen: it does not request that access. There are no
+analytics, ads or accounts.
+
+It uses the internet for one thing: its own updates. About once a week it asks GitHub
+for the newest version number, and it downloads an update only when you tap **Update**.
+It sends nothing about you, your phone or how you use it. GitHub sees your IP address,
+as any website does. To stop the weekly check, turn off **Check for updates** in settings.
+
+All of the internet code is in one short file,
+[GitHubReleases.kt](app/src/main/java/dev/abdulsamad/unbutton/update/GitHubReleases.kt).
+Android installs an update only if it is signed with the same key as the app you have.
+Updates leave no files behind.
 
 ## Limitations
 

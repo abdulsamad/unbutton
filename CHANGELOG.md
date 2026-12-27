@@ -17,4 +17,5 @@ from its section below.
 - Guided setup that asks which buttons are broken and explains each permission.
 - Status screen that shows what is off, with a Fix button for each problem.
 - Guide for when the phone turns off and the power button is broken.
+- Weekly update check that can be turned off, and updates installed from inside the app.
 - A reminder to choose Restart when the power button is broken.

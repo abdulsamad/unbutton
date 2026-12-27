@@ -110,6 +110,9 @@ and panel stay plain Views, so Compose loads only when the app is opened.
   model-dependent
 - [x] Tip: many phones already have double-tap to wake, so try that first
 - [x] Replace the temporary main screen with status and settings in Compose.
+- [x] Weekly update check with a setting, and installing updates from inside the app
+- [ ] Updates checked on a phone, including that no file is left behind and accessibility
+  access stays on (phone)
 
 ## Stage 6: final testing and release
 

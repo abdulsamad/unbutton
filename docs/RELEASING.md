@@ -57,6 +57,8 @@ cannot be read back, so they are not a backup.
 - `versionCode` is derived from it: `1.2.3` becomes `10203`.
 - Tags are `v1.2.3`. The file is always `unbutton.apk`, so
   `releases/latest/download/unbutton.apk` always serves the newest version.
+- Installed apps find updates by the `v1.2.3` tag and download `unbutton.apk` from it, so
+  never change either name, or rename the repo, without a plan for old versions.
 
 ## Cut a release
 

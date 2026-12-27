@@ -57,6 +57,20 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean("loud_critical_alert", true)
         set(value) = prefs.edit().putBoolean("loud_critical_alert", value).apply()
 
+    var updateChecks: Boolean
+        get() = prefs.getBoolean("update_checks", true)
+        set(value) = prefs.edit().putBoolean("update_checks", value).apply()
+
+    /** Wall clock time in milliseconds, or 0 before the first one. */
+    var lastUpdateCheck: Long
+        get() = prefs.getLong("last_update_check", 0)
+        set(value) = prefs.edit().putLong("last_update_check", value).apply()
+
+    /** The newest version on GitHub at the last check, or empty. */
+    var latestVersion: String
+        get() = prefs.getString("latest_version", null).orEmpty()
+        set(value) = prefs.edit().putString("latest_version", value).apply()
+
     /** See [BatteryAlertPolicy.lastAlert]. */
     var lastBatteryAlert: Int
         get() = prefs.getInt("last_battery_alert", BatteryAlertPolicy.NONE)
