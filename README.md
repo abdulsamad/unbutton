@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/abdulsamad/unbutton/releases/latest"><img src="https://img.shields.io/github/v/release/abdulsamad/unbutton?color=FFC91F&labelColor=1B1B1F" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Android-9%2B-FFC91F?logo=android&logoColor=white&labelColor=1B1B1F" alt="Android 9 or newer">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-FFC91F?labelColor=1B1B1F" alt="License: GPL-3.0-only"></a>
 </p>
@@ -42,7 +43,7 @@ buttons on the screen, and lets you wave at the phone to wake it.
 - **Updates.** Tells you when a new version is out and installs it when you agree.
 - **Rescue guide.** What to try if your phone turns off and the power button is dead.
 
-What is left before the first release: [roadmap](docs/ROADMAP.md).
+What is planned next: [roadmap](docs/ROADMAP.md).
 
 ## Install
 

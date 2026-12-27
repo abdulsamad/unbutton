@@ -3,7 +3,8 @@
 The one place for what is done and what is next. Update it in the same commit as
 the work it describes.
 
-Last updated: 2026-12-27. **Next up: the remaining phone tests in stages 2, 5 and 6.**
+Last updated: 2026-12-27. **0.1.0 is released. Next up for 0.1.1: test a
+real update from 0.1.0, then the remaining phone tests in stages 2, 5 and 6.**
 
 ## Picking this up
 
@@ -137,9 +138,10 @@ and panel stay plain Views, so Compose loads only when the app is opened.
 - [x] Issue template asking for phone model and Android version
 - [x] Release key, `scripts/release.sh` and release workflow. See `docs/RELEASING.md`
 - [x] Release workflow run on GitHub. It built, signed and drafted 0.1.0
-- [ ] Signed release APK published. The owner keeps the key, and it never enters the repo
+- [x] Signed release APK published. The owner keeps the key, and it never enters the repo
 - [x] Repo made public
-- [ ] `v0.1.0` tag and release, social preview image
+- [x] `v0.1.0` tag and release
+- [x] Social preview image set in the GitHub repo settings
 
 ## To evaluate after the pocket and overnight tests
 
