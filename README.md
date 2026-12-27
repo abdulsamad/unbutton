@@ -10,6 +10,11 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Android-9%2B-FFC91F?logo=android&logoColor=white&labelColor=1B1B1F" alt="Android 9 or newer">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-FFC91F?labelColor=1B1B1F" alt="License: GPL-3.0-only"></a>
+</p>
+
+<p align="center">
   <img src="docs/images/panel.png" width="320" alt="The Unbutton panel: a volume slider with minus, plus and mute, and buttons for lock, power menu, flashlight and screenshot">
 </p>
 
@@ -32,9 +37,11 @@ buttons on the screen, and lets you wave at the phone to wake it.
   turn off. A phone with a dead power button may not start again once it is empty.
 - **Power button warning.** If yours is broken, Unbutton reminds you to choose
   Restart instead of Power off.
+- **Guided setup and status.** Turns on only what you need, and shows what is not
+  working with a button to fix it.
+- **Rescue guide.** What to try if your phone turns off and the power button is dead.
 
-Planned: guided setup, a status screen, and a rescue guide
-for phones with a dead power button. See the [roadmap](docs/ROADMAP.md).
+What is left before the first release: [roadmap](docs/ROADMAP.md).
 
 ## Permissions
 
@@ -81,7 +88,7 @@ You need JDK 17 and the Android SDK (platform 37.2, build tools 36.0.0) with
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Then open Unbutton, tap **Open accessibility settings** and turn it on.
+Then open Unbutton and follow the setup.
 
 Run the tests and lint with:
 

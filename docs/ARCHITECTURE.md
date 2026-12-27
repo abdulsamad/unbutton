@@ -5,7 +5,7 @@
 | Fact | Value | Effect on the design |
 |---|---|---|
 | Android | 13 (API 33), low-RAM build | Overlay must not need SYSTEM_ALERT_WINDOW |
-| RAM | 3.9 GB total | More than the 2 GB class assumed in PROMPT.md. Still keep the process small |
+| RAM | 3.9 GB total | More than the 2 GB class first assumed. Still keep the process small |
 | Screen | 720x1600, density override 350 | About 329dp wide, so the panel must fit a narrow screen |
 | Navigation | 3-button | Gesture navigation needs testing separately |
 | Encryption | File-based | Direct boot applies |

@@ -3,12 +3,12 @@
 The one place for what is done and what is next. Update it in the same commit as
 the work it describes.
 
-Last updated: 2026-12-26. **Next up: stage 5, setup and help.**
+Last updated: 2026-12-27. **Next up: the remaining phone tests in stages 2, 5 and 6.**
 
 ## Picking this up
 
 1. Read `AGENTS.md` (rules and layout), then `docs/ARCHITECTURE.md` (design and
-   test results). `PROMPT.md` is the original spec.
+   test results).
 2. Set up JDK 17 and the Android SDK with platform 37.2 and build tools 36.0.0, and
    set `ANDROID_HOME`. The build never downloads SDK packages itself.
 3. Check that everything passes before changing anything:
@@ -28,7 +28,7 @@ under "Open decisions".
 
 ## Open decisions
 
-- [ ] **Keep `PROMPT.md` when the repo goes public?**
+None right now.
 
 ## Stage 1: service and lock
 
@@ -130,12 +130,13 @@ and panel stay plain Views, so Compose loads only when the app is opened.
 - [x] Issue template asking for phone model and Android version
 - [x] Release key, `scripts/release.sh` and release workflow. See `docs/RELEASING.md`
 - [ ] Signed release APK published. The owner keeps the key, and it never enters the repo
-- [ ] `v0.1.0` tag and release, social preview image, repo made public
+- [x] Repo made public
+- [ ] `v0.1.0` tag and release, social preview image
 
 ## To evaluate after the pocket and overnight tests
 
 - [ ] Could the accessibility service listen for the wave itself? That would remove
-  `WakeSensorService`, its notification and two permissions. The spec asks for a
+  `WakeSensorService`, its notification and two permissions. The original plan was a
   separate service, and some phones may stop listening more easily without it, so
   compare against the measured results and ask the owner before changing it
 

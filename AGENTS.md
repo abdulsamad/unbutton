@@ -3,10 +3,16 @@
 Native Android app that replaces broken power and volume buttons with an
 on-screen handle and sensor gestures. Package: `dev.abdulsamad.unbutton`.
 
-- `docs/ROADMAP.md` says what is done and what is next. Start there.
-- `PROMPT.md` is the full spec and wins on features and acceptance criteria.
+- `docs/ROADMAP.md` says what is done, what is next, what must pass before release,
+  and what is out of scope for version 1. Start there.
 - `docs/ARCHITECTURE.md` holds the design, device facts, risks and open checks.
 - This is the only agent instruction file. Do not add `CLAUDE.md`.
+
+## Goal
+
+Keep old phones with dead buttons usable. The app must be reliable, light on battery,
+and easy to use one-handed on a slow phone. When a feature conflicts with that, the
+goal wins.
 
 ## Current state
 
@@ -61,6 +67,12 @@ To test waking without a hand (debug builds only):
 - No INTERNET permission, root, Device Admin, analytics, ads or accounts.
 - Never bypass a PIN, pattern or password. Only request keyguard dismissal.
 - Never imply the app can restart, power off or turn on the phone itself.
+- Ask for optional access, such as Do Not Disturb, only when it is needed.
+- Disable or hide wake methods the phone's hardware does not support.
+- Listen to wake sensors only while the screen is off. Do not hold a wake lock to keep
+  them working unless a phone proves to need it, and then show a battery warning.
+- Never run bootloader commands. Never suggest unlocking the bootloader without
+  warning that it wipes the phone.
 - Code that can run before first unlock reads only device-protected storage.
 - No Compose in `overlay/`, `service/`, `ui/` or `wake/`.
 - Colors are defined only in `res/values/colors.xml`, by role. No color values in
@@ -86,6 +98,8 @@ To test waking without a hand (debug builds only):
 - Verify uncertain platform behavior against current Android docs, then on the
   device. Record results in `docs/ARCHITECTURE.md`.
 - Report anything that failed or was not tested.
+- Other volume and lock apps are references for behavior only. Do not decompile them or
+  copy their code, assets or branding.
 - UI: Material Design 3 (Expressive) is the core. The `emil-design-eng` and
   `apple-design` skills add polish on top: press feedback, motion, dragging.
   Dark, high contrast, 48dp minimum targets, TalkBack, large fonts, reduced motion.
