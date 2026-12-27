@@ -13,15 +13,19 @@ export default defineConfig({
     // can't carry (frame-ancestors) are sent as headers from public/_headers.
     csp: {
       directives: [
-        // The page makes no requests to other sites.
         "default-src 'self'",
         "img-src 'self' data:",
-        "connect-src 'none'",
+        // Cloudflare Web Analytics reports to /cdn-cgi/rum on this site.
+        "connect-src 'self'",
         "object-src 'none'",
         "base-uri 'none'",
         "form-action 'none'",
         "require-trusted-types-for 'script'",
       ],
+      // Cloudflare adds its Web Analytics script to the page. No other outside script is allowed.
+      scriptDirective: {
+        resources: ["'self'", 'https://static.cloudflareinsights.com'],
+      },
     },
   },
 });

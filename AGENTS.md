@@ -76,8 +76,9 @@ from the Gradle build, and Astro is its only dependency.
   `site`, build command `pnpm run build`, output `dist`. Node and pnpm versions are set
   there too, so the owner must update them if `site/.node-version` or `packageManager`
   changes.
-- It makes no requests to other sites: no analytics, third-party scripts or remote fonts.
-  The CSP blocks inline `style` attributes.
+- Cloudflare Web Analytics, turned on in the dashboard, is the only outside script. The CSP
+  allows it, and the footer tells visitors. Add no other third-party scripts or remote
+  fonts. The CSP blocks inline `style` attributes.
 - `site/src/components/Phone.astro` is a demo of the panel. Update it, and the page text,
   when the panel, permissions, limits or tested phones in `README.md` change.
 - `tools/logo.py` writes the favicon, touch icon and `og.png` in `site/public/`.
