@@ -15,8 +15,9 @@ export default defineConfig({
       directives: [
         "default-src 'self'",
         "img-src 'self' data:",
-        // Cloudflare Web Analytics reports to /cdn-cgi/rum on this site.
-        "connect-src 'self'",
+        // Cloudflare Web Analytics reports to its own domain, or to /cdn-cgi/rum on this site,
+        // depending on how it is turned on in the dashboard.
+        "connect-src 'self' https://cloudflareinsights.com",
         "object-src 'none'",
         "base-uri 'none'",
         "form-action 'none'",
