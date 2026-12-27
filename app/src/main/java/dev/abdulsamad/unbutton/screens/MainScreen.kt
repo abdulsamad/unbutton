@@ -74,6 +74,9 @@ fun MainScreen(
             updates.available?.let { UpdateCard(it, updates) }
             Heading(R.string.status_title)
             Status(R.string.status_accessibility, R.string.status_accessibility_off, access.accessibilityOn, access::openAccessibility)
+            if (access.shortcutOn) {
+                Status(R.string.status_shortcut, R.string.status_shortcut_on, ok = false, access::openAccessibility)
+            }
             Status(R.string.status_notifications, R.string.status_notifications_off, access.notificationsOn, access::allowNotifications)
             Status(R.string.status_battery, R.string.status_battery_off, access.batteryUnrestricted, access::openBattery)
             // Listed even when off, so using the switch below does not move the settings.

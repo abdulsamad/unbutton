@@ -3,6 +3,7 @@ package dev.abdulsamad.unbutton.screens
 import android.Manifest
 import android.app.NotificationManager
 import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -28,6 +29,10 @@ import kotlinx.coroutines.launch
  */
 class SystemAccess(private val activity: ComponentActivity) {
     var accessibilityOn by mutableStateOf(false)
+        private set
+
+    /** Android's own shortcut for Unbutton is on. Using it turns the accessibility service off. */
+    var shortcutOn by mutableStateOf(false)
         private set
     var notificationsOn by mutableStateOf(false)
         private set
@@ -92,6 +97,7 @@ class SystemAccess(private val activity: ComponentActivity) {
 
     private fun refresh() {
         accessibilityOn = UnbuttonAccessibilityService.connected != null
+        shortcutOn = SHORTCUT_SETTINGS.any(::hasShortcut)
         notificationsOn = activity.getSystemService(NotificationManager::class.java).areNotificationsEnabled()
         batteryUnrestricted = activity.getSystemService(PowerManager::class.java)
             .isIgnoringBatteryOptimizations(activity.packageName)
@@ -99,6 +105,16 @@ class SystemAccess(private val activity: ComponentActivity) {
         val missing = SettingsStore(activity).waveEnabled && !WakeSensorService.running
         wakeBlocked = missing && wakeMissing
         wakeMissing = missing
+    }
+
+    private fun hasShortcut(setting: String): Boolean {
+        val targets = try {
+            Settings.Secure.getString(activity.contentResolver, setting)
+        } catch (_: SecurityException) {
+            null // Android can hide a setting from apps. Then there is no warning.
+        }
+        val service = ComponentName(activity, UnbuttonAccessibilityService::class.java)
+        return targets.orEmpty().split(':').any { ComponentName.unflattenFromString(it) == service }
     }
 
     private fun open(intent: Intent) {
@@ -111,5 +127,12 @@ class SystemAccess(private val activity: ComponentActivity) {
 
     private companion object {
         const val NOTIFICATIONS = Manifest.permission.POST_NOTIFICATIONS
+
+        /** The on-screen button, holding both volume keys, and the gesture. Not public API. */
+        val SHORTCUT_SETTINGS = listOf(
+            "accessibility_button_targets",
+            "accessibility_shortcut_target_service",
+            "accessibility_gesture_targets",
+        )
     }
 }

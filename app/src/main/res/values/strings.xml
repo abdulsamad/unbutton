@@ -54,6 +54,8 @@
     <string name="status_fix_label">Fix %1$s</string>
     <string name="status_accessibility">Accessibility access</string>
     <string name="status_accessibility_off">Off. The controls, lock and battery alerts need it. If this keeps happening, turn off the Unbutton shortcut in accessibility settings.</string>
+    <string name="status_shortcut">Unbutton shortcut</string>
+    <string name="status_shortcut_on">The Unbutton shortcut is on. Using it by accident turns Unbutton off. Open Unbutton in accessibility settings and turn the shortcut off.</string>
     <string name="status_notifications">Notifications</string>
     <string name="status_notifications_off">Off. You will not see battery alerts.</string>
     <string name="status_battery">Unrestricted battery use</string>

@@ -300,7 +300,10 @@ The shrunk build passed setup, the panel, lock, wave to wake with a PIN set, and
 with no crashes. It used about 61 MB (PSS) shortly after the app was open.
 
 Android's accessibility shortcut turns the whole service off with one tap. Unbutton cannot
-hide it, so setup and the status list warn about it.
+hide it, so setup and the status list warn about it, also while it is on. The warning reads
+three secure settings that are not public API. If Android hides one, there is no warning
+for that kind of shortcut. Asking for the accessibility button instead would stop the
+switching off, but Android would then tie the service to that button and always show it.
 
 ## Not verified yet
 

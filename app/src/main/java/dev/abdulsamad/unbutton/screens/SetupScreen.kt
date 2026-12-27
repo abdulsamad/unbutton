@@ -51,6 +51,7 @@ private enum class Step { BUTTONS, ACCESS, NOTIFICATIONS, DONE }
 @Composable
 fun SetupScreen(
     accessibilityOn: Boolean,
+    shortcutOn: Boolean,
     notificationsOn: Boolean,
     asksForNotifications: Boolean,
     hasRestrictedSettings: Boolean,
@@ -100,6 +101,9 @@ fun SetupScreen(
                     Text(stringResource(R.string.setup_access_privacy), style = MaterialTheme.typography.bodyLarge)
                     if (accessibilityOn) {
                         Granted(R.string.status_on)
+                        if (shortcutOn) {
+                            Text(stringResource(R.string.status_shortcut_on), style = MaterialTheme.typography.bodyLarge)
+                        }
                     } else {
                         Text(stringResource(R.string.setup_access_steps), style = MaterialTheme.typography.bodyLarge)
                         if (hasRestrictedSettings) RestrictedHelp(onOpenAppInfo)

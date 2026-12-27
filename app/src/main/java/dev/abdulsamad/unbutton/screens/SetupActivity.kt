@@ -21,6 +21,7 @@ class SetupActivity : ComponentActivity() {
             UnbuttonTheme {
                 SetupScreen(
                     accessibilityOn = access.accessibilityOn,
+                    shortcutOn = access.shortcutOn,
                     notificationsOn = access.notificationsOn,
                     asksForNotifications = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
                     hasRestrictedSettings = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
