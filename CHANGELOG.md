@@ -7,6 +7,8 @@ from its section below.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-27
+
 ### Added
 
 - Floating handle and panel with volume, lock, power menu, flashlight and screenshot.
