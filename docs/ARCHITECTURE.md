@@ -275,6 +275,20 @@ Not finished: the install itself. Google Play Protect had not seen the app befor
 offered only to send it to Google for a scan or not to install it. It was not sent. Users
 may see the same question.
 
+## Lock screen and restart results (2026-12-27, Android 13 test phone, debug build)
+
+Passed, with a PIN set:
+
+- 3 of 3 waves turned the screen on in about half a second, and Android asked for the PIN.
+- "Hide on lock screen" hides the handle on the PIN screen, and it returns after unlocking.
+- After a restart, both services were running about a second after the screen came on.
+  Before the first unlock, the handle and panel worked, the panel locked the phone, and a
+  wave woke it. The owner did not open the app.
+
+Three other wakes, after covers of 0.5, 1.3 and 1.9 seconds, were followed by the screen
+timing out unused. They may be a hand passing over a phone on a desk, which looks the same
+as a wave. The cause is not known.
+
 ## Not verified yet
 
 - A finished self-update on a phone, a download from a real release, and whether

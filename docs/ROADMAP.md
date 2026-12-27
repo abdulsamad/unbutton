@@ -44,8 +44,7 @@ None right now.
 - [x] All five streams, in sync with changes made elsewhere
 - [x] Landscape
 - [ ] Do Not Disturb prompt: built, needs phone test (phone)
-- [ ] "Hide on lock screen": built, needs a phone with a lock screen. The test phone has
-  none set (phone)
+- [x] "Hide on lock screen"
 - [ ] Slider follows a real call, ringtone and alarm (phone)
 - [x] Largest font size
 - [x] Gesture navigation
@@ -118,8 +117,8 @@ and panel stay plain Views, so Compose loads only when the app is opened.
 
 - [ ] 9 of 10 waves work after 10 minutes locked (phone)
 - [ ] No accidental wakes in 30 minutes in a pocket (phone)
-- [ ] Handle returns after a restart without opening the app, and before the first
-  unlock (phone, ask the owner before restarting)
+- [x] Handle returns after a restart without opening the app, and before the first
+  unlock
 - [ ] Overnight battery use measured with wake on and off (phone)
 - [ ] Works on Android 9 and on the newest version, at least in an emulator. Check the
   handle position on Android 9 and 10, which use a simpler way to avoid system bars.
@@ -132,6 +131,7 @@ and panel stay plain Views, so Compose loads only when the app is opened.
   by hand. Run it once, then add pull requests and pushes to `main`
 - [x] Issue template asking for phone model and Android version
 - [x] Release key, `scripts/release.sh` and release workflow. See `docs/RELEASING.md`
+- [x] Release workflow run on GitHub. It built, signed and drafted 0.1.0
 - [ ] Signed release APK published. The owner keeps the key, and it never enters the repo
 - [x] Repo made public
 - [ ] `v0.1.0` tag and release, social preview image
