@@ -25,13 +25,6 @@ keystore.properties
 *.iml
 .DS_Store
 
-# Agent tooling. Only the shared Android skills are committed. See AGENTS.md.
-.agents/*
-!.agents/skills/
-.agents/skills/*
-!.agents/skills/android-cli
-!.agents/skills/android-intent-security
-!.agents/skills/android-profiler
 skills-lock.json
 .claude/
 .serena/
