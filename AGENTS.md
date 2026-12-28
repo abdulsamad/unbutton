@@ -140,6 +140,22 @@ from the Gradle build, and Astro is its only dependency.
   or published pages. Say "the test phone".
 - ASCII punctuation only. No em dashes.
 
+## Android skills
+
+Three skills from https://github.com/android/skills (Apache-2.0, commit `c3391a1`) are in
+`.agents/skills/`, with links in `.claude/skills/`. They are not part of the app.
+
+| Skill | Use it for |
+|---|---|
+| `android-cli` | Running the app, screenshots, screen layout, official Android docs |
+| `android-profiler` | Memory, battery, wake lock and jank measurements |
+| `android-intent-security` | Reviewing exported components, intents and `PendingIntent`s |
+
+- This file wins over a skill, especially on dependencies, SDK downloads and phone safety.
+- Ask before installing the `android` command or any other tool a skill needs.
+- Do not edit the copies. To update, replace all three from one upstream commit, keep
+  `LICENSE.txt` in each, and change the commit above.
+
 ## Phone safety (test phone over wireless adb)
 
 Other sessions may share the phone. Reading state is fine, and so is installing
