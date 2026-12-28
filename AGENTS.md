@@ -140,10 +140,12 @@ from the Gradle build, and Astro is its only dependency.
   or published pages. Say "the test phone".
 - ASCII punctuation only. No em dashes.
 
-## Android skills
+## Agent skills
 
-Three skills from https://github.com/android/skills (Apache-2.0, commit `c3391a1`) are in
-`.agents/skills/`. They are not part of the app. `.claude/` is local and never committed.
+Skills in `.agents/skills/` are copies from other projects. They are not part of the app.
+`.claude/` is local and never committed.
+
+From https://github.com/android/skills (Apache-2.0, commit `c3391a1`):
 
 | Skill | Use it for |
 |---|---|
@@ -151,10 +153,19 @@ Three skills from https://github.com/android/skills (Apache-2.0, commit `c3391a1
 | `android-profiler` | Memory, battery, wake lock and jank measurements |
 | `android-intent-security` | Reviewing exported components, intents and `PendingIntent`s |
 
+From https://github.com/emilkowalski/skills (MIT, commit `82d613b`):
+
+| Skill | Use it for |
+|---|---|
+| `emil-design-eng` | UI polish: press feedback, motion and component details |
+| `apple-design` | Gestures, dragging, springs and interruptible motion |
+| `animation-performance` | Janky or slow web animations in `site/` |
+| `animate-expo` | React Native and Expo only, so it does not apply to this app |
+
 - This file wins over a skill, especially on dependencies, SDK downloads and phone safety.
 - Ask before installing the `android` command or any other tool a skill needs.
-- Do not edit the copies. To update, replace all three from one upstream commit, keep
-  `LICENSE.txt` in each, and change the commit above.
+- Do not edit the copies. To update, replace all skills from the same source using one
+  upstream commit, keep `LICENSE.txt` in each, and change the commit above.
 
 ## Phone safety (test phone over wireless adb)
 
