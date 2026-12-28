@@ -160,7 +160,6 @@ From https://github.com/emilkowalski/skills (MIT, commit `82d613b`):
 | `emil-design-eng` | UI polish: press feedback, motion and component details |
 | `apple-design` | Gestures, dragging, springs and interruptible motion |
 | `animation-performance` | Janky or slow web animations in `site/` |
-| `animate-expo` | React Native and Expo only, so it does not apply to this app |
 
 - This file wins over a skill, especially on dependencies, SDK downloads and phone safety.
 - Ask before installing the `android` command or any other tool a skill needs.
