@@ -143,7 +143,7 @@ from the Gradle build, and Astro is its only dependency.
 ## Android skills
 
 Three skills from https://github.com/android/skills (Apache-2.0, commit `c3391a1`) are in
-`.agents/skills/`, with links in `.claude/skills/`. They are not part of the app.
+`.agents/skills/`. They are not part of the app. `.claude/` is local and never committed.
 
 | Skill | Use it for |
 |---|---|

@@ -33,11 +33,6 @@ keystore.properties
 !.agents/skills/android-intent-security
 !.agents/skills/android-profiler
 skills-lock.json
-.claude/*
-!.claude/skills/
-.claude/skills/*
-!.claude/skills/android-cli
-!.claude/skills/android-intent-security
-!.claude/skills/android-profiler
+.claude/
 .serena/
 graphify-out/
