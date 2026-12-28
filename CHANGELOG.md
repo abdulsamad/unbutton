@@ -7,6 +7,15 @@ from its section below.
 
 ## [Unreleased]
 
+### Changed
+
+- Opening the panel does less work to find the flashlight.
+
+### Fixed
+
+- Starting an update again while Android's question was still open could stop the new download.
+- The Do Not Disturb link in the panel could crash Unbutton on phones without that settings page.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added

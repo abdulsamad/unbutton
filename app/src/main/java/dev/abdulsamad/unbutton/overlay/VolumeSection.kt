@@ -1,5 +1,6 @@
 package dev.abdulsamad.unbutton.overlay
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.provider.Settings
 import android.view.LayoutInflater
@@ -96,13 +97,17 @@ internal class VolumeSection(
         message.visibility = View.VISIBLE
         message.setOnClickListener {
             onLeave()
-            context.startActivity(
-                Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-            )
+            try {
+                openSettings(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
+            } catch (_: ActivityNotFoundException) {
+                openSettings(Settings.ACTION_SETTINGS) // Some phones do not have the page.
+            }
         }
         onResize()
     }
+
+    private fun openSettings(page: String) =
+        context.startActivity(Intent(page).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 
     private fun label(stream: VolumeStream) = when (stream) {
         VolumeStream.MEDIA -> R.string.stream_media

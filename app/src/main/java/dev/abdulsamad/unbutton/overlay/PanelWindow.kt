@@ -41,12 +41,15 @@ internal class PanelWindow(
     private val params = overlayParams(0, 0, WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH)
     private val accessibility = context.getSystemService(AccessibilityManager::class.java)
     private val cameras = context.getSystemService(CameraManager::class.java)
+
+    /** Looked up once per opening, because asking about every camera can be slow. */
+    private val flashCamera = DeviceActions.flashCameraId(context)
     private val closeWhenIdle = Runnable { close() }
     private var open = false
 
     private val torch = object : CameraManager.TorchCallback() {
         override fun onTorchModeChanged(cameraId: String, enabled: Boolean) {
-            if (cameraId == DeviceActions.flashCameraId(context)) flashlight.isSelected = enabled
+            if (cameraId == flashCamera) flashlight.isSelected = enabled
         }
     }
     private val powerWarning get() = view.findViewById<View>(R.id.power_warning)
@@ -125,7 +128,7 @@ internal class PanelWindow(
         onClick(R.id.power_continue) { openPowerMenu() }
         onClick(R.id.screenshot) { onScreenshot() }
         onClick(R.id.flashlight) { DeviceActions.setFlashlight(context, !flashlight.isSelected) }
-        flashlight.isEnabled = DeviceActions.flashCameraId(context) != null
+        flashlight.isEnabled = flashCamera != null
     }
 
     private fun openPowerMenu() {

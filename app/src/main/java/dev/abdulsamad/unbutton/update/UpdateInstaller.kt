@@ -22,6 +22,10 @@ object UpdateInstaller {
     var state = State.IDLE
         internal set
 
+    /** The last install handed to Android, or null if there was none since the app started. */
+    @Volatile
+    private var committedId: Int? = null
+
     fun start(context: Context, version: AppVersion) = run(context) { app ->
         GitHubReleases.download(version) { apk, size -> install(app, apk, size) }
     }
@@ -62,6 +66,7 @@ object UpdateInstaller {
                     session.fsync(out)
                 }
                 // Before commit, because the answer can arrive right after it.
+                committedId = id
                 state = State.CONFIRMING
                 session.commit(resultSender(context, id))
                 committed = true
@@ -70,6 +75,13 @@ object UpdateInstaller {
             if (!committed) installer.abandonSession(id)
         }
     }
+
+    /**
+     * True if a newer update replaced install [id], which still reports that it was cancelled.
+     * An unknown install is not old: Android may have restarted the app to deliver its result.
+     */
+    internal fun isReplaced(id: Int): Boolean =
+        state == State.DOWNLOADING || committedId.let { it != null && it != id }
 
     private fun abandonAll(context: Context) {
         val installer = context.packageManager.packageInstaller
@@ -95,6 +107,7 @@ object UpdateInstaller {
 /** Opens Android's confirmation, then records how the install ended. Not exported. */
 class InstallResultReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        if (UpdateInstaller.isReplaced(intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1))) return
         when (intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
             PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                 @Suppress("DEPRECATION") // The typed version needs Android 13.
